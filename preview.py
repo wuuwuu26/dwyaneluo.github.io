@@ -1,1 +1,10 @@
-IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJUaW55IHN0YXRpYyBzZXJ2ZXIgZm9yIGxvY2FsIHByZXZpZXcgb2YgZHd5YW5lbHVvLmdpdGh1Yi5pbzogIHB5dGhvbiBwcmV2aWV3LnB5IFtwb3J0XSIiIgppbXBvcnQgaHR0cC5zZXJ2ZXIsIHNvY2tldHNlcnZlciwgc3lzLCBvcwoKcG9ydCA9IGludChzeXMuYXJndlsxXSkgaWYgbGVuKHN5cy5hcmd2KSA+IDEgZWxzZSA4MDAwCm9zLmNoZGlyKG9zLnBhdGguZGlybmFtZShvcy5wYXRoLmFic3BhdGgoX19maWxlX18pKSkKc29ja2V0c2VydmVyLlRDUFNlcnZlci5hbGxvd19yZXVzZV9hZGRyZXNzID0gVHJ1ZQp3aXRoIHNvY2tldHNlcnZlci5UQ1BTZXJ2ZXIoKCIxMjcuMC4wLjEiLCBwb3J0KSwgaHR0cC5zZXJ2ZXIuU2ltcGxlSFRUUFJlcXVlc3RIYW5kbGVyKSBhcyBodHRwZDoKICAgIHByaW50KGYicHJldmlldzogaHR0cDovLzEyNy4wLjAuMTp7cG9ydH0vICAoQ3RybCtDIHRvIHN0b3ApIikKICAgIGh0dHBkLnNlcnZlX2ZvcmV2ZXIoKQo=
+#!/usr/bin/env python3
+"""Tiny static server for local preview of dwyaneluo.github.io:  python preview.py [port]"""
+import http.server, socketserver, sys, os
+
+port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+socketserver.TCPServer.allow_reuse_address = True
+with socketserver.TCPServer(("127.0.0.1", port), http.server.SimpleHTTPRequestHandler) as httpd:
+    print(f"preview: http://127.0.0.1:{port}/  (Ctrl+C to stop)")
+    httpd.serve_forever()
