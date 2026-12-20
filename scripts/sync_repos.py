@@ -1,1 +1,214 @@
-IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJLZWVwIHRoZSByZXBvc2l0b3J5IGxpc3Qgb2YgdGhlIHBlcnNvbmFsIHNpdGUgaW4gc3luYyB3aXRoIEdpdEh1Yi4KClVzYWdlOgogICAgcHl0aG9uIHNjcmlwdHMvc3luY19yZXBvcy5weSAgICAgICAgICAgICMgcmV3cml0ZSB0aGUgcmVwbyBzZWN0aW9ucyBvZiBpbmRleC5odG1sCiAgICBweXRob24gc2NyaXB0cy9zeW5jX3JlcG9zLnB5IC0tY2hlY2sgICAgIyBleGl0IDEgaWYgaW5kZXguaHRtbCBpcyBvdXQgb2YgZGF0ZQoKUmVxdWlyZXMgdGhlIEdpdEh1YiBDTEkgKGBnaGApIGxvZ2dlZCBpbiwgb3IgR0lUSFVCX1RPS0VOIGluIHRoZSBlbnZpcm9ubWVudC4KCk9ubHkgdGhlIHR3byBtYXJrZWQgYmxvY2tzIGluIGluZGV4Lmh0bWwgYXJlIHJld3JpdHRlbiwgc28gdGhlIHJlc3Qgb2YgdGhlIHBhZ2UKY2FuIGJlIGVkaXRlZCBieSBoYW5kOgoKICAgIDwhLS0gUkVQT1M6U1RBUlQgLS0+IC4uLiA8IS0tIFJFUE9TOkVORCAtLT4gICAgICAgICAgICAgICAoRW5nbGlzaCAvIGRlZmF1bHQpCiAgICA8IS0tIFJFUE9TOlpIOlNUQVJUIC0tPiAuLi4gPCEtLSBSRVBPUzpaSDpFTkQgLS0+ICAgICAgICAgIChDaGluZXNlLCBzd2FwcGVkIGluIGJ5IEpTKQoKUmVwb3NpdG9yaWVzIGFyZSBkaXNjb3ZlcmVkIGZyb20gdGhlIG93bmVyJ3MgcHVibGljLCBub24tZm9yayByZXBvcy4gVG8gc2hvdyBvbmUKaW4gdGhlIGdyaWQsIGFkZCBpdCB0byBDQVRFR09SSUVTIGJlbG93IChjYXRlZ29yeSArIGRpc3BsYXkgb3JkZXIpLiBUbyBnaXZlIGl0IGEKbmljZXIgYmlsaW5ndWFsIGJsdXJiLCBhZGQgaXQgdG8gREVTQ1JJUFRJT05TLgoiIiIKZnJvbSBfX2Z1dHVyZV9fIGltcG9ydCBhbm5vdGF0aW9ucwoKaW1wb3J0IGFyZ3BhcnNlCmltcG9ydCBqc29uCmltcG9ydCBvcwppbXBvcnQgcmUKaW1wb3J0IHN1YnByb2Nlc3MKaW1wb3J0IHN5cwpmcm9tIHBhdGhsaWIgaW1wb3J0IFBhdGgKClJPT1QgPSBQYXRoKF9fZmlsZV9fKS5yZXNvbHZlKCkucGFyZW50LnBhcmVudApJTkRFWCA9IFJPT1QgLyAiaW5kZXguaHRtbCIKT1dORVIgPSAid3V1d3V1MjYiCgpDQVRFR09SWV9PUkRFUiA9IFsicm9ib3RpY3MiLCAidmlzaW9uIiwgInRvb2xzIl0KQ0FURUdPUklFUzogZGljdFtzdHIsIHR1cGxlW3N0ciwgaW50XV0gPSB7CiAgICAidHVydGxlYm90NC1uYXYtcnJ0LXN0YXItYXBmIjogKCJyb2JvdGljcyIsIDEpLAogICAgInJvYm90aWNzLXByYWN0aWNlLWxhYnMiOiAoInJvYm90aWNzIiwgMiksCiAgICAiZ2FtZXBhZC1pbnB1dC1yZWNvcmRlciI6ICgicm9ib3RpY3MiLCAzKSwKICAgICJjb21meXVpLWltYWdlLXN0dWRpbyI6ICgidmlzaW9uIiwgMSksCiAgICAiZW1iZXItcHJvdG9jb2wiOiAoInZpc2lvbiIsIDIpLAogICAgImFpLW5hdiI6ICgidmlzaW9uIiwgMyksCiAgICAib3BlbmNvZGUtYmxlbmRlci1icmlkZ2UiOiAoInRvb2xzIiwgMSksCiAgICAiSHlwZXJGaWRlbCI6ICgidG9vbHMiLCAyKSwKICAgICJmbGNsYXNoLWlvcyI6ICgidG9vbHMiLCAzKSwKfQoKIyBIYW5kLXdyaXR0ZW4gYmlsaW5ndWFsIGJsdXJicywga2V5ZWQgYnkgcmVwb3NpdG9yeSBuYW1lLiBSZXBvcyBtaXNzaW5nIGhlcmUKIyBmYWxsIGJhY2sgdG8gdGhlIEdpdEh1YiBkZXNjcmlwdGlvbi4KREVTQ1JJUFRJT05TOiBkaWN0W3N0ciwgdHVwbGVbc3RyLCBzdHJdXSA9IHsKICAgICJ0dXJ0bGVib3Q0LW5hdi1ycnQtc3Rhci1hcGYiOiAoCiAgICAgICAgIlR1cnRsZUJvdDQgKFJPUyAyIEh1bWJsZSkgbmF2aWdhdGlvbiBzdGFjazogUlJUKiBnbG9iYWwgcGxhbm5pbmcsIFN0YW5sZXkgcGF0aCBmb2xsb3dpbmcgYW5kIEFQRiBkeW5hbWljIG9ic3RhY2xlIGF2b2lkYW5jZSwgd2l0aCByZXBvcnRzIGFuZCByb3NiYWcgZGF0YS4iLAogICAgICAgICJUdXJ0bGVCb3Q077yIUk9TIDIgSHVtYmxl77yJ5a+86Iiq5qCI77yaUlJUKiDlhajlsYDop4TliJLjgIFTdGFubGV5IOi3r+W+hOi3n+i4quS4jiBBUEYg5Yqo5oCB6YG/6Zqc77yM6ZmE5a6e6aqM5oql5ZGK5LiOIHJvc2JhZyDmlbDmja7jgIIiLAogICAgKSwKICAgICJyb2JvdGljcy1wcmFjdGljZS1sYWJzIjogKAogICAgICAgICJaSlUgUm9ib3RpY3MgSSBpbnRlbnNpdmUgdHJhaW5pbmc6IFNvbGlkV29ya3MvVVJERiBtb2RlbGluZywga2luZW1hdGljcyBhbmQgdHJhamVjdG9yeSBwbGFubmluZyBpbiBDb3BwZWxpYVNpbSwgYW5kIHJlYWwgZGVza3RvcC1hcm0gcGljay1hbmQtcGxhY2UuIiwKICAgICAgICAi5rWZ5aSn5py65Zmo5Lq65by65YyW6K6t57uD77yaU29saWRXb3Jrcy9VUkRGIOW7uuaooeOAgUNvcHBlbGlhU2ltIOi/kOWKqOWtpuS4jui9qOi/ueinhOWIku+8jOS7peWPiuecn+WunuahjOmdouacuuaisOiHguaKk+WPluaUvue9ruOAgiIsCiAgICApLAogICAgImdhbWVwYWQtaW5wdXQtcmVjb3JkZXIiOiAoCiAgICAgICAgIlJlYWQtb25seSwgaGlnaC1mcmVxdWVuY3kgWGJveCBjb250cm9sbGVyIGlucHV0IHJlY29yZGVyIGZvciByZXNlYXJjaDogdXAgdG8gMTAwMCBIeiwgbWljcm9zZWNvbmQgdGltZXN0YW1wcywgYW5kIGEgbGl2ZSBTU0UgZGFzaGJvYXJkLiIsCiAgICAgICAgIumdouWQkeeglOeptueahOWPquivu+mrmOmikSBYYm94IOaJi+afhOi+k+WFpeiusOW9leWZqO+8muacgOmrmCAxMDAwIEh644CB5b6u56eS57qn5pe26Ze05oiz77yM5bm25bim5a6e5pe2IFNTRSDku6rooajnm5jjgIIiLAogICAgKSwKICAgICJjb21meXVpLWltYWdlLXN0dWRpbyI6ICgKICAgICAgICAiTWluaW1hbCBDaGluZXNlIHdlYiBVSSBmb3IgbG9jYWwgQ29tZnlVSSBpbWFnZSBnZW5lcmF0aW9uIChLcmVhIDIsIFotSW1hZ2UsIE1PU1MpLCB0dW5lZCBmb3IgOCBHQiBjb25zdW1lciBHUFVzIGFuZCByZWFjaGFibGUgZnJvbSB5b3VyIHBob25lLiIsCiAgICAgICAgIuacrOWcsCBDb21meVVJIOWbvuWDj+eUn+aIkOeahOeugOa0geS4reaWhyBXZWIg55WM6Z2i77yIS3JlYSAy44CBWi1JbWFnZeOAgU1PU1PvvInvvIzpkojlr7kgOCBHQiDmtojotLnnuqfmmL7ljaHosIPkvJjvvIzmiYvmnLrlkIznvZHlj6/nlKjjgIIiLAogICAgKSwKICAgICJlbWJlci1wcm90b2NvbCI6ICgKICAgICAgICAiQSBVRSA1LjggbWVjaCBhcmVuYSBzaG93Y2FzaW5nIGFuIEFJLWdlbmVyYXRlZCBhc3NldCBwaXBlbGluZTogaW1hZ2UgbW9kZWwg4oaSIEJsZW5kZXIg4oaSIEh1bnl1YW4zRCBtZXNoZXMgYW5kIFBCUiB0ZXh0dXJlcyDihpIgVW5yZWFsIEVuZ2luZS4iLAogICAgICAgICJVRSA1Ljgg5py655Sy56ue5oqA5Zy677yM5bGV56S6IEFJIOeUn+aIkOi1hOS6p+a1geawtOe6v++8muWbvuWDj+aooeWeiyDihpIgQmxlbmRlciDihpIgSHVueXVhbjNEIOaooeWei+S4jiBQQlIg6LS05Zu+IOKGkiBVbnJlYWwgRW5naW5l44CCIiwKICAgICksCiAgICAiYWktbmF2IjogKAogICAgICAgICJEZXZBSSBIdWIg4oCUIGEgbGlnaHR3ZWlnaHQgQUkgdG9vbHMgYW5kIGRldmVsb3BlciBuYXZpZ2F0aW9uIHdvcmtiZW5jaCBpbiBSZWFjdCAxOSwgd2l0aCBpbi1zaXRlIHNlYXJjaCwgZmF2b3JpdGVzIGFuZCBvZmZsaW5lIHV0aWxpdGllcy4iLAogICAgICAgICJEZXZBSSBIdWLvvJrln7rkuo4gUmVhY3QgMTkg55qE6L276YePIEFJIOW3peWFt+S4juW8gOWPkeiAheWvvOiIquW3peS9nOWPsO+8jOaUr+aMgeermeWGheaQnOe0ouOAgeacrOWcsOaUtuiXj+S4juemu+e6v+Wwj+W3peWFt+OAgiIsCiAgICApLAogICAgIm9wZW5jb2RlLWJsZW5kZXItYnJpZGdlIjogKAogICAgICAgICJPcGVuQ29kZSBwbHVnaW4gdGhhdCBkcml2ZXMgYSBsaXZlIEJsZW5kZXIgc2Vzc2lvbjogdmlld3BvcnQgZnJhbWVzLCBQeXRob24ga2VybmVsLCBoZWFkbGVzcyB3b3JrZXJzLCBqb2JzLCBzbmFwc2hvdHMsIHJlbmRlci9leHBvcnQgYW5kIHBhcmFtZXRyaWMgQ0FELiIsCiAgICAgICAgIumpseWKqOWunuaXtiBCbGVuZGVyIOS8muivneeahCBPcGVuQ29kZSDmj5Lku7bvvJrop4blj6PluKfjgIFQeXRob24g5YaF5qC444CB5peg5aS05Lu75Yqh44CB5b+r54Wn44CB5riy5p+TL+WvvOWHuuS4juWPguaVsOWMliBDQUTjgIIiLAogICAgKSwKICAgICJIeXBlckZpZGVsIjogKAogICAgICAgICJBIGxvY2FsLWZpcnN0IEhpLUZpIG11c2ljIHBsYXllciBhbmQgbGlicmFyeSBmb3IgV2luZG93cywgTGludXggYW5kIG1hY09TOiBiaXQtcGVyZmVjdCBXQVNBUEkvQVNJTy9BTFNBIG91dHB1dCwgbmF0aXZlIERTRCwgZ2FwbGVzcyBwbGF5YmFjayBhbmQgYW4gTUNQIHNlcnZlci4iLAogICAgICAgICLpnaLlkJEgV2luZG93cyAvIExpbnV4IC8gbWFjT1Mg55qE5pys5ZywIEhpLUZpIOmfs+S5kOaSreaUvuWZqOS4juabsuW6k++8mldBU0FQSS9BU0lPL0FMU0Eg5q+U54m55a6M576O6L6T5Ye644CB5Y6f55SfIERTROOAgeaXoOe8neaSreaUvuS4jiBNQ1Ag5pyN5Yqh44CCIiwKICAgICksCiAgICAiZmxjbGFzaC1pb3MiOiAoCiAgICAgICAgIkFuIGlPUyBwb3J0IG9mIEZsQ2xhc2ggKGRlcml2ZWQgZnJvbSBjb25jb3JkLW5ldC9GbENsYXNoLCBHUEwtMy4wKTogZnVsbCBGbHV0dGVyIFVJIHdpdGggYSBSdXN0IENvbmNvcmQgY29yZSBhbmQgTmV0d29ya0V4dGVuc2lvbiBwYWNrZXQgdHVubmVsLiIsCiAgICAgICAgIkZsQ2xhc2gg55qEIGlPUyDnp7vmpI3niYjvvIjooY3nlJ/oh6ogY29uY29yZC1uZXQvRmxDbGFzaO+8jEdQTC0zLjDvvInvvJrlrozmlbQgRmx1dHRlciDnlYzpnaLjgIFSdXN0IENvbmNvcmQg5YaF5qC45LiOIE5ldHdvcmtFeHRlbnNpb24g6Zqn6YGT44CCIiwKICAgICksCn0KCiMgU2hvcnQgdGVjaCBsaW5lIHNob3duIGF0IHRoZSBib3R0b20tbGVmdCBvZiBlYWNoIGNhcmQuCk1FVEE6IGRpY3Rbc3RyLCBzdHJdID0gewogICAgInR1cnRsZWJvdDQtbmF2LXJydC1zdGFyLWFwZiI6ICJST1MgMiDCtyBUdXJ0bGVCb3Q0IiwKICAgICJyb2JvdGljcy1wcmFjdGljZS1sYWJzIjogIlVSREYgwrcgS2luZW1hdGljcyIsCiAgICAiZ2FtZXBhZC1pbnB1dC1yZWNvcmRlciI6ICJXaW5kb3dzIMK3IFhJbnB1dCIsCiAgICAiY29tZnl1aS1pbWFnZS1zdHVkaW8iOiAiQ29tZnlVSSDCtyA4IEdCIiwKICAgICJlbWJlci1wcm90b2NvbCI6ICJVRSA1LjggwrcgSHVueXVhbjNEIiwKICAgICJhaS1uYXYiOiAiUmVhY3QgwrcgVml0ZSIsCiAgICAib3BlbmNvZGUtYmxlbmRlci1icmlkZ2UiOiAiQmxlbmRlciDCtyBPcGVuQ29kZSIsCiAgICAiSHlwZXJGaWRlbCI6ICJBcGFjaGUtMi4wIMK3IEF1ZGlvIiwKICAgICJmbGNsYXNoLWlvcyI6ICJpT1MgwrcgR1BMLTMuMCIsCn0KCiMgT3B0aW9uYWwgYWx0ZXJuYXRpdmUgbGluazogcmVwbyAtPiAodXJsLCBlbiBsYWJlbCwgemggbGFiZWwpLgpFWFRSQV9MSU5LUzogZGljdFtzdHIsIHR1cGxlW3N0ciwgc3RyLCBzdHJdXSA9IHsKICAgICJhaS1uYXYiOiAoImh0dHBzOi8vYWktbmF2LXd1dXd1dTI2LnZlcmNlbC5hcHAiLCAiTGl2ZSBhcHAiLCAi5Zyo57q/5bqU55SoIiksCn0KCkxBTkdfQ09MT1JTID0gewogICAgIlB5dGhvbiI6ICIjMzU3MkE1IiwgIkhUTUwiOiAiI2UzNGMyNiIsICJUeXBlU2NyaXB0IjogIiMzMTc4YzYiLCAiSmF2YVNjcmlwdCI6ICIjZjFlMDVhIiwKICAgICJDKysiOiAiI2YzNGI3ZCIsICJDIjogIiM1NTU1NTUiLCAiUnVzdCI6ICIjZGVhNTg0IiwgIkMjIjogIiMxNzg2MDAiLCAiR28iOiAiIzAwQUREOCIsCiAgICAiSmF2YSI6ICIjYjA3MjE5IiwgIlNoZWxsIjogIiM4OWUwNTEiLCAiU3dpZnQiOiAiI0YwNTEzOCIsICJEYXJ0IjogIiMwMEI0QUIiLAogICAgIkNTUyI6ICIjNTYzZDdjIiwgIkp1cHl0ZXIgTm90ZWJvb2siOiAiI0RBNUIwQiIsCn0KQ0FURUdPUllfTEFCRUxTID0geyJyb2JvdGljcyI6ICJSb2JvdGljcyIsICJ2aXNpb24iOiAiVmlzaW9uICYgQUkiLCAidG9vbHMiOiAiVG9vbHMgJiBBcHBzIn0KCkVYVF9JQ09OID0gKAogICAgJzxzdmcgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyLjIiICcKICAgICdzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik03IDE3IDE3IDdNOSA3aDh2OCIvPjwvc3ZnPicKKQoKCmRlZiBnaF9hcGkocGF0aDogc3RyKSAtPiBvYmplY3Q6CiAgICBjbWQgPSBbImdoIiwgImFwaSIsIHBhdGhdCiAgICBpZiBvcy5lbnZpcm9uLmdldCgiR0lUSFVCX1RPS0VOIik6CiAgICAgICAgY21kWzI6Ml0gPSBbIi1IIiwgZiJBdXRob3JpemF0aW9uOiBCZWFyZXIge29zLmVudmlyb25bJ0dJVEhVQl9UT0tFTiddfSJdCiAgICByZXR1cm4ganNvbi5sb2FkcyhzdWJwcm9jZXNzLnJ1bihjbWQsIGNhcHR1cmVfb3V0cHV0PVRydWUsIGNoZWNrPVRydWUpLnN0ZG91dCkKCgpkZWYgbGlzdF9yZXBvcygpIC0+IGxpc3RbZGljdF06CiAgICByZXBvcyA9IGdoX2FwaShmInVzZXJzL3tPV05FUn0vcmVwb3M/cGVyX3BhZ2U9MTAwJnR5cGU9b3duZXIiKQogICAgcmV0dXJuIFtyIGZvciByIGluIHJlcG9zIGlmIG5vdCByLmdldCgiZm9yayIpIGFuZCBub3Qgci5nZXQoImFyY2hpdmVkIildCgoKZGVmIGVzYyh0ZXh0OiBzdHIpIC0+IHN0cjoKICAgIHJldHVybiB0ZXh0LnJlcGxhY2UoIiYiLCAiJmFtcDsiKS5yZXBsYWNlKCI8IiwgIiZsdDsiKS5yZXBsYWNlKCI+IiwgIiZndDsiKS5yZXBsYWNlKCciJywgIiZxdW90OyIpCgoKZGVmIHJlbmRlcl9yZXBvKHJlcG86IGRpY3QsIGxhbmc6IHN0cikgLT4gc3RyOgogICAgbmFtZSA9IHJlcG9bIm5hbWUiXQogICAgY2F0LCBfID0gQ0FURUdPUklFU1tuYW1lXQogICAgZGVzYyA9IERFU0NSSVBUSU9OUy5nZXQobmFtZSkKICAgIGlmIGRlc2M6CiAgICAgICAgdGV4dCA9IGRlc2NbMV0gaWYgbGFuZyA9PSAiemgiIGVsc2UgZGVzY1swXQogICAgZWxzZToKICAgICAgICB0ZXh0ID0gZXNjKHJlcG8uZ2V0KCJkZXNjcmlwdGlvbiIpIG9yICIiKQogICAgICAgIGlmIG5vdCB0ZXh0OgogICAgICAgICAgICB0ZXh0ID0gIuaaguaXoOeugOS7i+OAgiIgaWYgbGFuZyA9PSAiemgiIGVsc2UgIk5vIGRlc2NyaXB0aW9uIHlldC4iCiAgICBsYW5ndWFnZSA9IHJlcG8uZ2V0KCJsYW5ndWFnZSIpIG9yICJSZXBvIgogICAgY29sb3IgPSBMQU5HX0NPTE9SUy5nZXQobGFuZ3VhZ2UsICIjNThiOGY1IikKICAgIG1ldGEgPSBNRVRBLmdldChuYW1lKSBvciBmIntsYW5ndWFnZX0gwrcge0NBVEVHT1JZX0xBQkVMU1tjYXRdfSIKICAgIHVybCA9IGVzYyhyZXBvWyJodG1sX3VybCJdKQogICAgZXh0cmEgPSBFWFRSQV9MSU5LUy5nZXQobmFtZSkKICAgIGlmIGV4dHJhOgogICAgICAgIGdvID0gKAogICAgICAgICAgICBmJzxhIGNsYXNzPSJnbyIgaHJlZj0ie2VzYyhleHRyYVswXSl9IiB0YXJnZXQ9Il9ibGFuayIgcmVsPSJub29wZW5lciI+JwogICAgICAgICAgICBmJzxzcGFuIGRhdGEtbD0iZW4iPntlc2MoZXh0cmFbMV0pfTwvc3Bhbj48c3BhbiBkYXRhLWw9InpoIj57ZXNjKGV4dHJhWzJdKX08L3NwYW4+e0VYVF9JQ09OfTwvYT4nCiAgICAgICAgKQogICAgZWxzZToKICAgICAgICBnbyA9ICgKICAgICAgICAgICAgZic8YSBjbGFzcz0iZ28iIGhyZWY9Int1cmx9IiB0YXJnZXQ9Il9ibGFuayIgcmVsPSJub29wZW5lciI+JwogICAgICAgICAgICBmJzxzcGFuIGRhdGEtbD0iZW4iPlJlcG88L3NwYW4+PHNwYW4gZGF0YS1sPSJ6aCI+5LuT5bqTPC9zcGFuPntFWFRfSUNPTn08L2E+JwogICAgICAgICkKICAgIHJldHVybiAoCiAgICAgICAgZicgICAgICA8YXJ0aWNsZSBjbGFzcz0icmVwbyIgZGF0YS1jYXQ9IntjYXR9Ij5cbicKICAgICAgICBmJyAgICAgICAgPGRpdiBjbGFzcz0icmVwby10b3AiPjxoND48YSBocmVmPSJ7dXJsfSIgdGFyZ2V0PSJfYmxhbmsiIHJlbD0ibm9vcGVuZXIiPntlc2MobmFtZSl9PC9hPjwvaDQ+JwogICAgICAgIGYnPHNwYW4gY2xhc3M9ImxhbmciPjxzcGFuIGNsYXNzPSJkb3QiIHN0eWxlPSJiYWNrZ3JvdW5kOntjb2xvcn0iPjwvc3Bhbj57ZXNjKGxhbmd1YWdlKX08L3NwYW4+PC9kaXY+XG4nCiAgICAgICAgZicgICAgICAgIDxwIGRhdGEtbD0iZW4iPnt0ZXh0IGlmIGxhbmcgPT0gImVuIiBlbHNlICIifTwvcD5cbicKICAgICAgICBmJyAgICAgICAgPHAgZGF0YS1sPSJ6aCI+e3RleHQgaWYgbGFuZyA9PSAiemgiIGVsc2UgIiJ9PC9wPlxuJwogICAgICAgIGYnICAgICAgICA8ZGl2IGNsYXNzPSJyZXBvLW1ldGEiPjxzcGFuPntlc2MobWV0YSl9PC9zcGFuPntnb308L2Rpdj5cbicKICAgICAgICBmJyAgICAgIDwvYXJ0aWNsZT4nCiAgICApCgoKZGVmIGJ1aWxkKCkgLT4gdHVwbGVbc3RyLCBzdHIsIGludF06CiAgICByZXBvcyA9IGxpc3RfcmVwb3MoKQogICAgYnlfbmFtZSA9IHtyWyJuYW1lIl06IHIgZm9yIHIgaW4gcmVwb3N9CiAgICBtaXNzaW5nID0gW24gZm9yIG4gaW4gQ0FURUdPUklFUyBpZiBuIG5vdCBpbiBieV9uYW1lXQogICAgaWYgbWlzc2luZzoKICAgICAgICBwcmludCgid2FybmluZzogaW4gQ0FURUdPUklFUyBidXQgbm90IG9uIEdpdEh1YjogIiArICIsICIuam9pbihtaXNzaW5nKSwgZmlsZT1zeXMuc3RkZXJyKQogICAgb3JkZXJlZCA9IHNvcnRlZCgKICAgICAgICAoYnlfbmFtZVtuXSBmb3IgbiBpbiBDQVRFR09SSUVTIGlmIG4gaW4gYnlfbmFtZSksCiAgICAgICAga2V5PWxhbWJkYSByOiAoQ0FURUdPUllfT1JERVIuaW5kZXgoQ0FURUdPUklFU1tyWyJuYW1lIl1dWzBdKSwgQ0FURUdPUklFU1tyWyJuYW1lIl1dWzFdKSwKICAgICkKICAgIHJldHVybiAoCiAgICAgICAgIlxuIi5qb2luKHJlbmRlcl9yZXBvKHIsICJlbiIpIGZvciByIGluIG9yZGVyZWQpLAogICAgICAgICJcbiIuam9pbihyZW5kZXJfcmVwbyhyLCAiemgiKSBmb3IgciBpbiBvcmRlcmVkKSwKICAgICAgICBsZW4ob3JkZXJlZCksCiAgICApCgoKZGVmIHVwZGF0ZShjaGVjazogYm9vbCkgLT4gaW50OgogICAgaHRtbCA9IElOREVYLnJlYWRfdGV4dChlbmNvZGluZz0idXRmLTgiKQogICAgZW4sIHpoLCBjb3VudCA9IGJ1aWxkKCkKICAgIG5ldyA9IGh0bWwKICAgIGZvciBzdGFydCwgZW5kLCBibG9jayBpbiAoKCJSRVBPUzpTVEFSVCIsICJSRVBPUzpFTkQiLCBlbiksICgiUkVQT1M6Wkg6U1RBUlQiLCAiUkVQT1M6Wkg6RU5EIiwgemgpKToKICAgICAgICBwYXR0ZXJuID0gcmYiPCEtLSB7c3RhcnR9IC0tPi4qPzwhLS0ge2VuZH0gLS0+IgogICAgICAgIGlmIG5vdCByZS5zZWFyY2gocGF0dGVybiwgbmV3LCBmbGFncz1yZS5TKToKICAgICAgICAgICAgcHJpbnQoZiJtYXJrZXIge3N0YXJ0fS97ZW5kfSBub3QgZm91bmQgaW4gaW5kZXguaHRtbCIsIGZpbGU9c3lzLnN0ZGVycikKICAgICAgICAgICAgcmV0dXJuIDEKICAgICAgICBuZXcgPSByZS5zdWIocGF0dGVybiwgbGFtYmRhIF86IGYiPCEtLSB7c3RhcnR9IC0tPlxue2Jsb2NrfVxuICAgICAgPCEtLSB7ZW5kfSAtLT4iLCBuZXcsIGZsYWdzPXJlLlMpCiAgICBpZiBjaGVjazoKICAgICAgICBpZiBuZXcgIT0gaHRtbDoKICAgICAgICAgICAgcHJpbnQoImluZGV4Lmh0bWwgaXMgb3V0IG9mIGRhdGUg4oCUIHJ1biBzY3JpcHRzL3N5bmNfcmVwb3MucHkiLCBmaWxlPXN5cy5zdGRlcnIpCiAgICAgICAgICAgIHJldHVybiAxCiAgICAgICAgcHJpbnQoImluZGV4Lmh0bWwgaXMgdXAgdG8gZGF0ZSIpCiAgICAgICAgcmV0dXJuIDAKICAgIElOREVYLndyaXRlX3RleHQobmV3LCBlbmNvZGluZz0idXRmLTgiLCBuZXdsaW5lPSJcbiIpCiAgICBwcmludChmInVwZGF0ZWQge2NvdW50fSByZXBvc2l0b3JpZXMgaW4ge0lOREVYLm5hbWV9IikKICAgIHJldHVybiAwCgoKaWYgX19uYW1lX18gPT0gIl9fbWFpbl9fIjoKICAgIGFwID0gYXJncGFyc2UuQXJndW1lbnRQYXJzZXIoZGVzY3JpcHRpb249X19kb2NfXykKICAgIGFwLmFkZF9hcmd1bWVudCgiLS1jaGVjayIsIGFjdGlvbj0ic3RvcmVfdHJ1ZSIsIGhlbHA9ImV4aXQgMSBpZiBpbmRleC5odG1sIGlzIG91dCBvZiBkYXRlIikKICAgIGFyZ3MgPSBhcC5wYXJzZV9hcmdzKCkKICAgIHJhaXNlIFN5c3RlbUV4aXQodXBkYXRlKGFyZ3MuY2hlY2spKQo=
+#!/usr/bin/env python3
+"""Keep the repository list of the personal site in sync with GitHub.
+
+Usage:
+    python scripts/sync_repos.py            # rewrite the repo sections of index.html
+    python scripts/sync_repos.py --check    # exit 1 if index.html is out of date
+
+Requires the GitHub CLI (`gh`) logged in, or GITHUB_TOKEN in the environment.
+
+Only the two marked blocks in index.html are rewritten, so the rest of the page
+can be edited by hand:
+
+    <!-- REPOS:START --> ... <!-- REPOS:END -->               (English / default)
+    <!-- REPOS:ZH:START --> ... <!-- REPOS:ZH:END -->          (Chinese, swapped in by JS)
+
+Repositories are discovered from the owner's public, non-fork repos. To show one
+in the grid, add it to CATEGORIES below (category + display order). To give it a
+nicer bilingual blurb, add it to DESCRIPTIONS.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+INDEX = ROOT / "index.html"
+OWNER = "wuuwuu26"
+
+CATEGORY_ORDER = ["robotics", "vision", "tools"]
+CATEGORIES: dict[str, tuple[str, int]] = {
+    "turtlebot4-nav-rrt-star-apf": ("robotics", 1),
+    "robotics-practice-labs": ("robotics", 2),
+    "gamepad-input-recorder": ("robotics", 3),
+    "comfyui-image-studio": ("vision", 1),
+    "ember-protocol": ("vision", 2),
+    "ai-nav": ("vision", 3),
+    "opencode-blender-bridge": ("tools", 1),
+    "HyperFidel": ("tools", 2),
+    "flclash-ios": ("tools", 3),
+}
+
+# Hand-written bilingual blurbs, keyed by repository name. Repos missing here
+# fall back to the GitHub description.
+DESCRIPTIONS: dict[str, tuple[str, str]] = {
+    "turtlebot4-nav-rrt-star-apf": (
+        "TurtleBot4 (ROS 2 Humble) navigation stack: RRT* global planning, Stanley path following and APF dynamic obstacle avoidance, with reports and rosbag data.",
+        "TurtleBot4（ROS 2 Humble）导航栈：RRT* 全局规划、Stanley 路径跟踪与 APF 动态避障，附实验报告与 rosbag 数据。",
+    ),
+    "robotics-practice-labs": (
+        "ZJU Robotics I intensive training: SolidWorks/URDF modeling, kinematics and trajectory planning in CoppeliaSim, and real desktop-arm pick-and-place.",
+        "浙大机器人强化训练：SolidWorks/URDF 建模、CoppeliaSim 运动学与轨迹规划，以及真实桌面机械臂抓取放置。",
+    ),
+    "gamepad-input-recorder": (
+        "Read-only, high-frequency Xbox controller input recorder for research: up to 1000 Hz, microsecond timestamps, and a live SSE dashboard.",
+        "面向研究的只读高频 Xbox 手柄输入记录器：最高 1000 Hz、微秒级时间戳，并带实时 SSE 仪表盘。",
+    ),
+    "comfyui-image-studio": (
+        "Minimal Chinese web UI for local ComfyUI image generation (Krea 2, Z-Image, MOSS), tuned for 8 GB consumer GPUs and reachable from your phone.",
+        "本地 ComfyUI 图像生成的简洁中文 Web 界面（Krea 2、Z-Image、MOSS），针对 8 GB 消费级显卡调优，手机同网可用。",
+    ),
+    "ember-protocol": (
+        "A UE 5.8 mech arena showcasing an AI-generated asset pipeline: image model → Blender → Hunyuan3D meshes and PBR textures → Unreal Engine.",
+        "UE 5.8 机甲竞技场，展示 AI 生成资产流水线：图像模型 → Blender → Hunyuan3D 模型与 PBR 贴图 → Unreal Engine。",
+    ),
+    "ai-nav": (
+        "DevAI Hub — a lightweight AI tools and developer navigation workbench in React 19, with in-site search, favorites and offline utilities.",
+        "DevAI Hub：基于 React 19 的轻量 AI 工具与开发者导航工作台，支持站内搜索、本地收藏与离线小工具。",
+    ),
+    "opencode-blender-bridge": (
+        "OpenCode plugin that drives a live Blender session: viewport frames, Python kernel, headless workers, jobs, snapshots, render/export and parametric CAD.",
+        "驱动实时 Blender 会话的 OpenCode 插件：视口帧、Python 内核、无头任务、快照、渲染/导出与参数化 CAD。",
+    ),
+    "HyperFidel": (
+        "A local-first Hi-Fi music player and library for Windows, Linux and macOS: bit-perfect WASAPI/ASIO/ALSA output, native DSD, gapless playback and an MCP server.",
+        "面向 Windows / Linux / macOS 的本地 Hi-Fi 音乐播放器与曲库：WASAPI/ASIO/ALSA 比特完美输出、原生 DSD、无缝播放与 MCP 服务。",
+    ),
+    "flclash-ios": (
+        "An iOS port of FlClash (derived from concord-net/FlClash, GPL-3.0): full Flutter UI with a Rust Concord core and NetworkExtension packet tunnel.",
+        "FlClash 的 iOS 移植版（衍生自 concord-net/FlClash，GPL-3.0）：完整 Flutter 界面、Rust Concord 内核与 NetworkExtension 隧道。",
+    ),
+}
+
+# Short tech line shown at the bottom-left of each card.
+META: dict[str, str] = {
+    "turtlebot4-nav-rrt-star-apf": "ROS 2 · TurtleBot4",
+    "robotics-practice-labs": "URDF · Kinematics",
+    "gamepad-input-recorder": "Windows · XInput",
+    "comfyui-image-studio": "ComfyUI · 8 GB",
+    "ember-protocol": "UE 5.8 · Hunyuan3D",
+    "ai-nav": "React · Vite",
+    "opencode-blender-bridge": "Blender · OpenCode",
+    "HyperFidel": "Apache-2.0 · Audio",
+    "flclash-ios": "iOS · GPL-3.0",
+}
+
+# Optional alternative link: repo -> (url, en label, zh label).
+EXTRA_LINKS: dict[str, tuple[str, str, str]] = {
+    "ai-nav": ("https://ai-nav-wuuwuu26.vercel.app", "Live app", "在线应用"),
+}
+
+LANG_COLORS = {
+    "Python": "#3572A5", "HTML": "#e34c26", "TypeScript": "#3178c6", "JavaScript": "#f1e05a",
+    "C++": "#f34b7d", "C": "#555555", "Rust": "#dea584", "C#": "#178600", "Go": "#00ADD8",
+    "Java": "#b07219", "Shell": "#89e051", "Swift": "#F05138", "Dart": "#00B4AB",
+    "CSS": "#563d7c", "Jupyter Notebook": "#DA5B0B",
+}
+CATEGORY_LABELS = {"robotics": "Robotics", "vision": "Vision & AI", "tools": "Tools & Apps"}
+
+EXT_ICON = (
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" '
+    'stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>'
+)
+
+
+def gh_api(path: str) -> object:
+    cmd = ["gh", "api", path]
+    if os.environ.get("GITHUB_TOKEN"):
+        cmd[2:2] = ["-H", f"Authorization: Bearer {os.environ['GITHUB_TOKEN']}"]
+    return json.loads(subprocess.run(cmd, capture_output=True, check=True).stdout)
+
+
+def list_repos() -> list[dict]:
+    repos = gh_api(f"users/{OWNER}/repos?per_page=100&type=owner")
+    return [r for r in repos if not r.get("fork") and not r.get("archived")]
+
+
+def esc(text: str) -> str:
+    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def render_repo(repo: dict, lang: str) -> str:
+    name = repo["name"]
+    cat, _ = CATEGORIES[name]
+    desc = DESCRIPTIONS.get(name)
+    if desc:
+        text = desc[1] if lang == "zh" else desc[0]
+    else:
+        text = esc(repo.get("description") or "")
+        if not text:
+            text = "暂无简介。" if lang == "zh" else "No description yet."
+    language = repo.get("language") or "Repo"
+    color = LANG_COLORS.get(language, "#58b8f5")
+    meta = META.get(name) or f"{language} · {CATEGORY_LABELS[cat]}"
+    url = esc(repo["html_url"])
+    extra = EXTRA_LINKS.get(name)
+    if extra:
+        go = (
+            f'<a class="go" href="{esc(extra[0])}" target="_blank" rel="noopener">'
+            f'<span data-l="en">{esc(extra[1])}</span><span data-l="zh">{esc(extra[2])}</span>{EXT_ICON}</a>'
+        )
+    else:
+        go = (
+            f'<a class="go" href="{url}" target="_blank" rel="noopener">'
+            f'<span data-l="en">Repo</span><span data-l="zh">仓库</span>{EXT_ICON}</a>'
+        )
+    return (
+        f'      <article class="repo" data-cat="{cat}">\n'
+        f'        <div class="repo-top"><h4><a href="{url}" target="_blank" rel="noopener">{esc(name)}</a></h4>'
+        f'<span class="lang"><span class="dot" style="background:{color}"></span>{esc(language)}</span></div>\n'
+        f'        <p data-l="en">{text if lang == "en" else ""}</p>\n'
+        f'        <p data-l="zh">{text if lang == "zh" else ""}</p>\n'
+        f'        <div class="repo-meta"><span>{esc(meta)}</span>{go}</div>\n'
+        f'      </article>'
+    )
+
+
+def build() -> tuple[str, str, int]:
+    repos = list_repos()
+    by_name = {r["name"]: r for r in repos}
+    missing = [n for n in CATEGORIES if n not in by_name]
+    if missing:
+        print("warning: in CATEGORIES but not on GitHub: " + ", ".join(missing), file=sys.stderr)
+    ordered = sorted(
+        (by_name[n] for n in CATEGORIES if n in by_name),
+        key=lambda r: (CATEGORY_ORDER.index(CATEGORIES[r["name"]][0]), CATEGORIES[r["name"]][1]),
+    )
+    return (
+        "\n".join(render_repo(r, "en") for r in ordered),
+        "\n".join(render_repo(r, "zh") for r in ordered),
+        len(ordered),
+    )
+
+
+def update(check: bool) -> int:
+    html = INDEX.read_text(encoding="utf-8")
+    en, zh, count = build()
+    new = html
+    for start, end, block in (("REPOS:START", "REPOS:END", en), ("REPOS:ZH:START", "REPOS:ZH:END", zh)):
+        pattern = rf"<!-- {start} -->.*?<!-- {end} -->"
+        if not re.search(pattern, new, flags=re.S):
+            print(f"marker {start}/{end} not found in index.html", file=sys.stderr)
+            return 1
+        new = re.sub(pattern, lambda _: f"<!-- {start} -->\n{block}\n      <!-- {end} -->", new, flags=re.S)
+    if check:
+        if new != html:
+            print("index.html is out of date — run scripts/sync_repos.py", file=sys.stderr)
+            return 1
+        print("index.html is up to date")
+        return 0
+    INDEX.write_text(new, encoding="utf-8", newline="\n")
+    print(f"updated {count} repositories in {INDEX.name}")
+    return 0
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--check", action="store_true", help="exit 1 if index.html is out of date")
+    args = ap.parse_args()
+    raise SystemExit(update(args.check))
