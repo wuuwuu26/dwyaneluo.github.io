@@ -1,1 +1,42 @@
-IyBEd3lhbmUgTHVvIOKAlCBwZXJzb25hbCB3ZWJzaXRlDQoNClNvdXJjZSBmb3IgdGhlIGJpbGluZ3VhbCAoRW5nbGlzaCAvIOS4reaWhykgYWNhZGVtaWMgaG9tZXBhZ2Ugb2YgRHd5YW5lIEx1byDigJQgcm9ib3RpY3MsIGNvbXB1dGVyIHZpc2lvbiBhbmQgZW1ib2RpZWQgQUkuDQoNCj4gVGhlIHNpdGUgaXMgcHVibGlzaGVkIGF0IDxodHRwczovL3d1dXd1dTI2LmdpdGh1Yi5pby9kd3lhbmVsdW8uZ2l0aHViLmlvLz4uDQo+IEl0IGlzIGhvc3RlZCBmcm9tIGEgcHJvamVjdCByZXBvc2l0b3J5OyBhIGA8dXNlcj4uZ2l0aHViLmlvYCBhZGRyZXNzIG5lZWRzIGEgcmVwbyB3aXRoIHRoYXQgZXhhY3QgbmFtZSB1bmRlciB0aGF0IGFjY291bnQuDQoNCiMjIFN0cnVjdHVyZQ0KDQpgYGANCmluZGV4Lmh0bWwgICAgICAgICAgICAgICAgIHRoZSB3aG9sZSBzaXRlIChzaW5nbGUgZmlsZSwgbm8gYnVpbGQgc3RlcCkNCmFzc2V0cy8gICAgICAgICAgICAgICAgICAgIGhlcm8gYmFubmVyICsgcHJvamVjdCBzY3JlZW5zaG90cyAoV2ViUCkNCnNjcmlwdHMvc3luY19yZXBvcy5weSAgICAgIHJlZ2VuZXJhdGVzIHRoZSByZXBvc2l0b3J5IGNhcmRzIGZyb20gdGhlIEdpdEh1YiBBUEkNCi5naXRodWIvd29ya2Zsb3dzL3BhZ2VzLnltbCBkZXBsb3lzIHRoZSByZXBvIHRvIEdpdEh1YiBQYWdlcyBvbiBldmVyeSBwdXNoIHRvIG1haW4NCi5ub2pla3lsbCAgICAgICAgICAgICAgICAgIHRlbGxzIFBhZ2VzIHRvIHNlcnZlIGZpbGVzIGFzLWlzDQpgYGANCg0KIyMgRWRpdGluZyBjb250ZW50DQoNCi0gKipUZXh0LCBsYXlvdXQsIGNvbG91cnMqKiDigJQgZWRpdCBgaW5kZXguaHRtbGAuIEV2ZXJ5IHRyYW5zbGF0YWJsZSBlbGVtZW50IGNhcnJpZXMgYGRhdGEtbD0iZW4iYCAvIGBkYXRhLWw9InpoImA7IHRoZSBgRU4gLyDkuK3mlodgIHN3aXRjaCB0b2dnbGVzIGBkYXRhLWxhbmdgIG9uIGA8aHRtbD5gIGFuZCByZW1lbWJlcnMgdGhlIGNob2ljZSBpbiBgbG9jYWxTdG9yYWdlYC4NCi0gKipGZWF0dXJlZCBwcm9qZWN0IGNhcmRzKiog4oCUIHNpeCBoYW5kLXdyaXR0ZW4gY2FyZHMgbGl2ZSBiZXR3ZWVuIGA8IS0tIDEgTWluZENsb3VkIC0tPmAgYW5kIHRoZSBjbG9zaW5nIG9mIGAuY2FyZHNgIGluIGBpbmRleC5odG1sYC4NCi0gKipSZXBvc2l0b3J5IGdyaWQgKDkgcmVwb3MpKiog4oCUIGdlbmVyYXRlZC4gQmV0d2VlbiBgUkVQT1M6U1RBUlRgIC8gYFJFUE9TOkVORGAgKEVuZ2xpc2gpIGFuZCBgUkVQT1M6Wkg6U1RBUlRgIC8gYFJFUE9TOlpIOkVORGAgKENoaW5lc2UsIGluc2lkZSBgPHRlbXBsYXRlIGlkPSJ6aFJlcG9zIj5gKS4gRG9uJ3QgZWRpdCBieSBoYW5kOyBydW4gdGhlIHNjcmlwdCBpbnN0ZWFkLg0KDQojIyBSZWZyZXNoaW5nIHJlcG9zaXRvcmllcyBmcm9tIEdpdEh1Yg0KDQpgYGBiYXNoDQpweXRob24gc2NyaXB0cy9zeW5jX3JlcG9zLnB5ICAgICAgICAgICMgcmV3cml0ZXMgdGhlIHR3byBnZW5lcmF0ZWQgYmxvY2tzIGluIGluZGV4Lmh0bWwNCnB5dGhvbiBzY3JpcHRzL3N5bmNfcmVwb3MucHkgLS1jaGVjayAgIyBleGl0IDEgaWYgaW5kZXguaHRtbCBpcyBvdXQgb2YgZGF0ZQ0KYGBgDQoNClJlcXVpcmVzIHRoZSBHaXRIdWIgQ0xJIChgZ2ggYXV0aCBsb2dpbmApIG9yIGBHSVRIVUJfVE9LRU5gLiBUaGUgc2NyaXB0IHJlYWRzIHRoZSBwdWJsaWMgcmVwb3Mgb2YgYHd1dXd1dTI2YDsgdG8gYWRkIGEgbmV3bHkgY3JlYXRlZCByZXBvIHRvIHRoZSBncmlkLCBhZGQgaXQgdG8gYENBVEVHT1JJRVNgIChhbmQgb3B0aW9uYWxseSBgREVTQ1JJUFRJT05TYCAvIGBNRVRBYCkgYXQgdGhlIHRvcCBvZiBgc2NyaXB0cy9zeW5jX3JlcG9zLnB5YCwgdGhlbiByZS1ydW4uDQoNCiMjIExvY2FsIHByZXZpZXcNCg0KYGBgYmFzaA0KcHl0aG9uIHByZXZpZXcucHkgICAgICAgICAgICAjIHNlcnZlcyBodHRwOi8vMTI3LjAuMC4xOjgwMDAvDQojIG9yOiBweXRob24gLW0gaHR0cC5zZXJ2ZXIgODAwMA0KYGBgDQoNCiMjIEN1c3RvbSBkb21haW4NCg0KVG8gdXNlIGEgY3VzdG9tIGRvbWFpbiBpbnN0ZWFkIG9mIGBkd3lhbmVsdW8uZ2l0aHViLmlvYCwgYWRkIGEgYENOQU1FYCBmaWxlIGNvbnRhaW5pbmcgdGhlIGRvbWFpbiBhdCB0aGUgcmVwbyByb290IGFuZCBwb2ludCBhIEROUyBgQ05BTUVgIHJlY29yZCB0byBgZHd5YW5lbHVvLmdpdGh1Yi5pb2AgKG9yIEEgcmVjb3JkcyB0byBHaXRIdWIgUGFnZXMnIElQcykuDQo=
+# Dwyane Luo — personal website
+
+Source for the bilingual (English / 中文) academic homepage of Dwyane Luo — robotics, computer vision and embodied AI.
+
+> The site is published at <https://wuuwuu26.github.io/dwyaneluo.github.io/>.
+> It is hosted from a project repository; a `<user>.github.io` address needs a repo with that exact name under that account.
+
+## Structure
+
+```
+index.html                 the whole site (single file, no build step)
+assets/                    hero banner + project screenshots (WebP)
+scripts/sync_repos.py      regenerates the repository cards from the GitHub API
+.github/workflows/pages.yml deploys the repo to GitHub Pages on every push to main
+.nojekyll                  tells Pages to serve files as-is
+```
+
+## Editing content
+
+- **Text, layout, colours** — edit `index.html`. Every translatable element carries `data-l="en"` / `data-l="zh"`; the `EN / 中文` switch toggles `data-lang` on `<html>` and remembers the choice in `localStorage`.
+- **Featured project cards** — six hand-written cards live between `<!-- 1 MindCloud -->` and the closing of `.cards` in `index.html`.
+- **Repository grid (9 repos)** — generated. Between `REPOS:START` / `REPOS:END` (English) and `REPOS:ZH:START` / `REPOS:ZH:END` (Chinese, inside `<template id="zhRepos">`). Don't edit by hand; run the script instead.
+
+## Refreshing repositories from GitHub
+
+```bash
+python scripts/sync_repos.py          # rewrites the two generated blocks in index.html
+python scripts/sync_repos.py --check  # exit 1 if index.html is out of date
+```
+
+Requires the GitHub CLI (`gh auth login`) or `GITHUB_TOKEN`. The script reads the public repos of `wuuwuu26`; to add a newly created repo to the grid, add it to `CATEGORIES` (and optionally `DESCRIPTIONS` / `META`) at the top of `scripts/sync_repos.py`, then re-run.
+
+## Local preview
+
+```bash
+python preview.py            # serves http://127.0.0.1:8000/
+# or: python -m http.server 8000
+```
+
+## Custom domain
+
+To use a custom domain instead of `dwyaneluo.github.io`, add a `CNAME` file containing the domain at the repo root and point a DNS `CNAME` record to `dwyaneluo.github.io` (or A records to GitHub Pages' IPs).
