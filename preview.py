@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tiny static server for local preview of dwyaneluo.github.io:  python preview.py [port]"""
+"""Tiny static server for local preview of wuuwuu26.github.io:  python preview.py [port]"""
 import http.server, socketserver, sys, os
 
 port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000

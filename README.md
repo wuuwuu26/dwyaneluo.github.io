@@ -2,8 +2,8 @@
 
 Source for the bilingual (English / 中文) academic homepage of Dwyane Luo — robotics, computer vision and embodied AI.
 
-> The site is published at <https://wuuwuu26.github.io/dwyaneluo.github.io/>.
-> It is hosted from a project repository; a `<user>.github.io` address needs a repo with that exact name under that account.
+> The site is published at <https://wuuwuu26.github.io/>.
+> It is hosted from the user site repository `wuuwuu26/wuuwuu26.github.io`.
 
 ## Structure
 
@@ -39,4 +39,4 @@ python preview.py            # serves http://127.0.0.1:8000/
 
 ## Custom domain
 
-To use a custom domain instead of `dwyaneluo.github.io`, add a `CNAME` file containing the domain at the repo root and point a DNS `CNAME` record to `dwyaneluo.github.io` (or A records to GitHub Pages' IPs).
+To use a custom domain instead of `wuuwuu26.github.io`, add a `CNAME` file containing the domain at the repo root and point a DNS `CNAME` record to `wuuwuu26.github.io` (or A records to GitHub Pages' IPs).
