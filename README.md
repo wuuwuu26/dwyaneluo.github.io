@@ -1,9 +1,8 @@
 # Dwyane Luo — personal website
 
-Source for the academic homepage of Dwyane Luo — robotics, computer vision and embodied AI (English only).
+Source for https://wuuwuu26.github.io — the academic homepage of Dwyane Luo (robotics, computer vision and embodied AI). English only, single static page.
 
-> The site is published at <https://wuuwuu26.github.io/dwyaneluo.github.io/>.
-> It is hosted from a project repository; a `<user>.github.io` address needs a repo with that exact name under that account.
+> Published at <https://wuuwuu26.github.io/> from the repository `wuuwuu26/wuuwuu26.github.io`.
 
 ## Structure
 
@@ -19,7 +18,7 @@ scripts/sync_repos.py      regenerates the repository cards from the GitHub API
 
 - **Text, layout, colours** — edit `index.html` directly; it is plain English HTML with no language switching.
 - **Featured project cards** — six hand-written cards live between `<!-- 1 MindCloud -->` and the closing of `.cards` in `index.html`.
-- **Repository grid (9 repos)** — generated between `REPOS:START` / `REPOS:END`. Don't edit by hand; run the script instead.
+- **Repository grid** — generated between `REPOS:START` / `REPOS:END` from the GitHub API. Don't edit by hand; run the script instead.
 
 ## Refreshing repositories from GitHub
 
@@ -28,7 +27,7 @@ python scripts/sync_repos.py          # rewrites the generated repository block 
 python scripts/sync_repos.py --check  # exit 1 if index.html is out of date
 ```
 
-Requires the GitHub CLI (`gh auth login`) or `GITHUB_TOKEN`. The script reads the public repos of `wuuwuu26`; to add a newly created repo to the grid, add it to `CATEGORIES` (and optionally `DESCRIPTIONS` / `META`) at the top of `scripts/sync_repos.py`, then re-run.
+Requires the GitHub CLI (`gh auth login`) or `GITHUB_TOKEN`. The script reads the public repos of `wuuwuu26`. By default `CURATED = True`, so only the repos listed in `CURATED_LIST` are shown; set it to `False` (or add the name to the list) to include newer repositories, then re-run. Category rules, descriptions and extra links live at the top of the same script.
 
 ## Local preview
 
