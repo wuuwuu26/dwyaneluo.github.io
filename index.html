@@ -695,9 +695,9 @@ section{padding:44px 0}
     </div>
 
     <div class="filters reveal" role="group" aria-label="Filter repositories">
-      <button type="button" data-filter="all" aria-pressed="true"><span>All</span><span class="n" data-count="all">11</span></button>
+      <button type="button" data-filter="all" aria-pressed="true"><span>All</span><span class="n" data-count="all">12</span></button>
       <button type="button" data-filter="robotics" aria-pressed="false"><span>Robotics</span><span class="n" data-count="robotics">3</span></button>
-      <button type="button" data-filter="vision" aria-pressed="false"><span>Vision &amp; AI</span><span class="n" data-count="vision">03</span></button>
+      <button type="button" data-filter="vision" aria-pressed="false"><span>Vision &amp; AI</span><span class="n" data-count="vision">04</span></button>
       <button type="button" data-filter="tools" aria-pressed="false"><span>Tools &amp; Apps</span><span class="n" data-count="tools">5</span></button>
     </div>
 
@@ -717,6 +717,11 @@ section{padding:44px 0}
         <div class="repo-top"><h4><a href="https://github.com/wuuwuu26/gamepad-input-recorder" target="_blank" rel="noopener">gamepad-input-recorder</a></h4><span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span></div>
         <p>Read-only, high-frequency Xbox controller input recorder for research: up to 1000 Hz, microsecond timestamps, and a live SSE dashboard.</p>
         <div class="repo-meta"><span>Windows · XInput</span><a class="go" href="https://github.com/wuuwuu26/gamepad-input-recorder" target="_blank" rel="noopener"><span>Repo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+      </article>
+      <article class="repo" data-cat="vision">
+        <div class="repo-top"><h4><a href="https://github.com/wuuwuu26/inference-research" target="_blank" rel="noopener">inference-research</a></h4><span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span></div>
+        <p>KV-cache quantization and eviction experiments for LLM inference on a single 8 GB GPU: reproducible benchmarks, FP8 calibration diagnostics, and an honest failure analysis.</p>
+        <div class="repo-meta"><span>vLLM · KV-cache</span><a class="go" href="https://github.com/wuuwuu26/inference-research" target="_blank" rel="noopener"><span>Repo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
       </article>
       <article class="repo" data-cat="vision">
         <div class="repo-top"><h4><a href="https://github.com/wuuwuu26/qwen4-local-deployment" target="_blank" rel="noopener">qwen4-local-deployment</a></h4><span class="lang"><span class="dot" style="background:#89e051"></span>Shell</span></div>
@@ -793,7 +798,6 @@ section{padding:44px 0}
           <p class="sec-kicker">05 — Contact</p>
           <h2>Let's build something that moves.</h2>
           <p>Open to collaboration on robotics, embodied AI, and developer tooling. The fastest way to reach me is email — or open an issue on any repository.</p>
-          
         </div>
         <div class="contact-links">
           <a class="pill" href="mailto:luodwyane@gmail.com"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>luodwyane@gmail.com</span><span>Email</span></a>
@@ -827,12 +831,6 @@ section{padding:44px 0}
     menuBtn.setAttribute('aria-expanded',String(open));
   });
   links.addEventListener('click',function(e){ if(e.target.closest('a')){links.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');} });
-
-  // reveal on scroll
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(en){ if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);} });
-  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
-  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
 
   // repo filter
   var grid=document.getElementById('repoGrid');
