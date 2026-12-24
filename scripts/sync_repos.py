@@ -86,15 +86,26 @@ EXTRA_LINKS: dict[str, tuple[str, str]] = {
     "ai-nav": ("https://ai-nav-wuuwuu26.vercel.app", "Live app"),
 }
 
-# Set to True to list only the repositories in META (with their descriptions from
-# DESCRIPTIONS). Leave False to auto-list every public, non-fork repository.
+# Set to True to list only the repositories in CURATED_LIST. Leave False to
+# auto-list every public, non-fork repository.
 CURATED = True
 CURATED_LIST = [
     "turtlebot4-nav-rrt-star-apf", "robotics-practice-labs", "gamepad-input-recorder",
-    "comfyui-image-studio", "ember-protocol", "ai-nav",
-    "opencode-blender-bridge", "HyperFidel", "flclash-ios",
-    "inference-research", "qwen4-local-deployment", "cantonese-mac-app",
+    "qwen4-local-deployment", "inference-research", "ember-protocol", "comfyui-image-studio",
+    "cantonese-mac-app", "opencode-blender-bridge", "flclash-ios", "HyperFidel", "ai-nav",
 ]
+
+# Repositories that are private (or otherwise not returned by the public API), so
+# they have to be described by hand. Fields mirror the GitHub repo JSON.
+MANUAL_REPOS: dict[str, dict] = {
+    "inference-research": {
+        "name": "inference-research",
+        "html_url": "https://github.com/wuuwuu26/inference-research",
+        "description": "",
+        "language": "Python",
+        "pushed_at": "2026-12-24T05:46:22Z",
+    },
+}
 
 # Repositories that are not projects (the site itself) are skipped.
 EXCLUDE = {"wuuwuu26.github.io"}
@@ -163,6 +174,10 @@ EXT_ICON = (
 
 def build() -> tuple[str, dict[str, int]]:
     repos = list_repos()
+    have = {r["name"] for r in repos}
+    for name, manual in MANUAL_REPOS.items():
+        if name not in have:
+            repos.append(dict(manual))
     if CURATED:
         wanted = set(CURATED_LIST)
         repos = [r for r in repos if r["name"] in wanted]
