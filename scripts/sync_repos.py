@@ -7,11 +7,10 @@ Usage:
 
 Requires the GitHub CLI (`gh`) logged in, or GITHUB_TOKEN in the environment.
 
-Only the two marked blocks in index.html are rewritten, so the rest of the page
+Only the marked block in index.html is rewritten, so the rest of the page
 can be edited by hand:
 
-    <!-- REPOS:START --> ... <!-- REPOS:END -->               (English / default)
-    <!-- REPOS:ZH:START --> ... <!-- REPOS:ZH:END -->          (Chinese, swapped in by JS)
+    <!-- REPOS:START --> ... <!-- REPOS:END -->
 
 Repositories are discovered from the owner's public, non-fork repos. To show one
 in the grid, add it to CATEGORIES below (category + display order). To give it a
@@ -98,9 +97,9 @@ META: dict[str, str] = {
     "flclash-ios": "iOS · GPL-3.0",
 }
 
-# Optional alternative link: repo -> (url, en label, zh label).
-EXTRA_LINKS: dict[str, tuple[str, str, str]] = {
-    "ai-nav": ("https://ai-nav-wuuwuu26.vercel.app", "Live app", "在线应用"),
+# Optional alternative link: repo -> (url, label).
+EXTRA_LINKS: dict[str, tuple[str, str]] = {
+    "ai-nav": ("https://ai-nav-wuuwuu26.vercel.app", "Live app"),
 }
 
 LANG_COLORS = {
@@ -133,16 +132,13 @@ def esc(text: str) -> str:
     return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 
-def render_repo(repo: dict, lang: str) -> str:
+def render_repo(repo: dict) -> str:
     name = repo["name"]
     cat, _ = CATEGORIES[name]
     desc = DESCRIPTIONS.get(name)
-    if desc:
-        text = desc[1] if lang == "zh" else desc[0]
-    else:
-        text = esc(repo.get("description") or "")
-        if not text:
-            text = "暂无简介。" if lang == "zh" else "No description yet."
+    text = desc[0] if desc else esc(repo.get("description") or "")
+    if not text:
+        text = "No description yet."
     language = repo.get("language") or "Repo"
     color = LANG_COLORS.get(language, "#58b8f5")
     meta = META.get(name) or f"{language} · {CATEGORY_LABELS[cat]}"
@@ -151,25 +147,24 @@ def render_repo(repo: dict, lang: str) -> str:
     if extra:
         go = (
             f'<a class="go" href="{esc(extra[0])}" target="_blank" rel="noopener">'
-            f'<span data-l="en">{esc(extra[1])}</span><span data-l="zh">{esc(extra[2])}</span>{EXT_ICON}</a>'
+            f'<span>{esc(extra[1])}</span>{EXT_ICON}</a>'
         )
     else:
         go = (
             f'<a class="go" href="{url}" target="_blank" rel="noopener">'
-            f'<span data-l="en">Repo</span><span data-l="zh">仓库</span>{EXT_ICON}</a>'
+            f'<span>Repo</span>{EXT_ICON}</a>'
         )
     return (
         f'      <article class="repo" data-cat="{cat}">\n'
         f'        <div class="repo-top"><h4><a href="{url}" target="_blank" rel="noopener">{esc(name)}</a></h4>'
         f'<span class="lang"><span class="dot" style="background:{color}"></span>{esc(language)}</span></div>\n'
-        f'        <p data-l="en">{text if lang == "en" else ""}</p>\n'
-        f'        <p data-l="zh">{text if lang == "zh" else ""}</p>\n'
+        f'        <p>{text}</p>\n'
         f'        <div class="repo-meta"><span>{esc(meta)}</span>{go}</div>\n'
         f'      </article>'
     )
 
 
-def build() -> tuple[str, str, int]:
+def build() -> tuple[str, int]:
     repos = list_repos()
     by_name = {r["name"]: r for r in repos}
     missing = [n for n in CATEGORIES if n not in by_name]
@@ -179,23 +174,18 @@ def build() -> tuple[str, str, int]:
         (by_name[n] for n in CATEGORIES if n in by_name),
         key=lambda r: (CATEGORY_ORDER.index(CATEGORIES[r["name"]][0]), CATEGORIES[r["name"]][1]),
     )
-    return (
-        "\n".join(render_repo(r, "en") for r in ordered),
-        "\n".join(render_repo(r, "zh") for r in ordered),
-        len(ordered),
-    )
+    return "\n".join(render_repo(r) for r in ordered), len(ordered)
 
 
 def update(check: bool) -> int:
     html = INDEX.read_text(encoding="utf-8")
-    en, zh, count = build()
+    block, count = build()
     new = html
-    for start, end, block in (("REPOS:START", "REPOS:END", en), ("REPOS:ZH:START", "REPOS:ZH:END", zh)):
-        pattern = rf"<!-- {start} -->.*?<!-- {end} -->"
-        if not re.search(pattern, new, flags=re.S):
-            print(f"marker {start}/{end} not found in index.html", file=sys.stderr)
-            return 1
-        new = re.sub(pattern, lambda _: f"<!-- {start} -->\n{block}\n      <!-- {end} -->", new, flags=re.S)
+    pattern = r"<!-- REPOS:START -->.*?<!-- REPOS:END -->"
+    if not re.search(pattern, new, flags=re.S):
+        print("marker REPOS:START/REPOS:END not found in index.html", file=sys.stderr)
+        return 1
+    new = re.sub(pattern, lambda _: f"<!-- REPOS:START -->\n{block}\n      <!-- REPOS:END -->", new, flags=re.S)
     if check:
         if new != html:
             print("index.html is out of date — run scripts/sync_repos.py", file=sys.stderr)
