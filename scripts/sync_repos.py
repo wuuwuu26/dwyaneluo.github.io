@@ -2,19 +2,23 @@
 """Keep the repository list of the personal site in sync with GitHub.
 
 Usage:
-    python scripts/sync_repos.py            # rewrite the repo sections of index.html
+    python scripts/sync_repos.py            # rewrite the repo section of index.html
     python scripts/sync_repos.py --check    # exit 1 if index.html is out of date
 
 Requires the GitHub CLI (`gh`) logged in, or GITHUB_TOKEN in the environment.
 
-Only the marked block in index.html is rewritten, so the rest of the page
-can be edited by hand:
+Only the marked block in index.html is rewritten, so the rest of the page can be
+edited by hand:
 
     <!-- REPOS:START --> ... <!-- REPOS:END -->
 
-Repositories are discovered from the owner's public, non-fork repos. To show one
-in the grid, add it to CATEGORIES below (category + display order). To give it a
-nicer bilingual blurb, add it to DESCRIPTIONS.
+Every public, non-fork repository of the owner is listed automatically. The
+following rules only control how it is presented:
+
+  * CATEGORY_RULES  - which filter group a repository belongs to
+  * DESCRIPTIONS    - optional hand-written blurb (falls back to the GitHub description)
+  * META            - optional short tech line shown at the bottom of the card
+  * EXTRA_LINKS     - optional alternative link (a live demo, a model page, ...)
 """
 from __future__ import annotations
 
@@ -31,57 +35,34 @@ INDEX = ROOT / "index.html"
 OWNER = "wuuwuu26"
 
 CATEGORY_ORDER = ["robotics", "vision", "tools"]
-CATEGORIES: dict[str, tuple[str, int]] = {
-    "turtlebot4-nav-rrt-star-apf": ("robotics", 1),
-    "robotics-practice-labs": ("robotics", 2),
-    "gamepad-input-recorder": ("robotics", 3),
-    "comfyui-image-studio": ("vision", 1),
-    "ember-protocol": ("vision", 2),
-    "ai-nav": ("vision", 3),
-    "opencode-blender-bridge": ("tools", 1),
-    "HyperFidel": ("tools", 2),
-    "flclash-ios": ("tools", 3),
+CATEGORY_LABELS = {"robotics": "Robotics", "vision": "Vision & AI", "tools": "Tools & Apps"}
+
+# Rules deciding which filter group a repository belongs to (first match wins).
+# Any repository that matches none of these lands in "tools".
+CATEGORY_RULES: list[tuple[str, str]] = [
+    ("robotics", r"ros|moveit|robot|turtlebot|uav|drone|simulation|perching|tracker|yopo|lingbot|vla|gamepad|terrain|piano|gesture"),
+    ("vision", r"vision|vllm|inference|llm|kv-cache|quant|qwen|comfyui|hunyuan|depth|mvs"),
+]
+# Repositories that a keyword rule would mis-file.
+CATEGORY_OVERRIDES: dict[str, str] = {
+    "HyperFidel": "tools",
 }
 
-# Hand-written bilingual blurbs, keyed by repository name. Repos missing here
-# fall back to the GitHub description.
-DESCRIPTIONS: dict[str, tuple[str, str]] = {
-    "turtlebot4-nav-rrt-star-apf": (
-        "TurtleBot4 (ROS 2 Humble) navigation stack: RRT* global planning, Stanley path following and APF dynamic obstacle avoidance, with reports and rosbag data.",
-        "TurtleBot4（ROS 2 Humble）导航栈：RRT* 全局规划、Stanley 路径跟踪与 APF 动态避障，附实验报告与 rosbag 数据。",
-    ),
-    "robotics-practice-labs": (
-        "ZJU Robotics I intensive training: SolidWorks/URDF modeling, kinematics and trajectory planning in CoppeliaSim, and real desktop-arm pick-and-place.",
-        "浙大机器人强化训练：SolidWorks/URDF 建模、CoppeliaSim 运动学与轨迹规划，以及真实桌面机械臂抓取放置。",
-    ),
-    "gamepad-input-recorder": (
-        "Read-only, high-frequency Xbox controller input recorder for research: up to 1000 Hz, microsecond timestamps, and a live SSE dashboard.",
-        "面向研究的只读高频 Xbox 手柄输入记录器：最高 1000 Hz、微秒级时间戳，并带实时 SSE 仪表盘。",
-    ),
-    "comfyui-image-studio": (
-        "Minimal Chinese web UI for local ComfyUI image generation (Krea 2, Z-Image, MOSS), tuned for 8 GB consumer GPUs and reachable from your phone.",
-        "本地 ComfyUI 图像生成的简洁中文 Web 界面（Krea 2、Z-Image、MOSS），针对 8 GB 消费级显卡调优，手机同网可用。",
-    ),
-    "ember-protocol": (
-        "A UE 5.8 mech arena showcasing an AI-generated asset pipeline: image model → Blender → Hunyuan3D meshes and PBR textures → Unreal Engine.",
-        "UE 5.8 机甲竞技场，展示 AI 生成资产流水线：图像模型 → Blender → Hunyuan3D 模型与 PBR 贴图 → Unreal Engine。",
-    ),
-    "ai-nav": (
-        "DevAI Hub — a lightweight AI tools and developer navigation workbench in React 19, with in-site search, favorites and offline utilities.",
-        "DevAI Hub：基于 React 19 的轻量 AI 工具与开发者导航工作台，支持站内搜索、本地收藏与离线小工具。",
-    ),
-    "opencode-blender-bridge": (
-        "OpenCode plugin that drives a live Blender session: viewport frames, Python kernel, headless workers, jobs, snapshots, render/export and parametric CAD.",
-        "驱动实时 Blender 会话的 OpenCode 插件：视口帧、Python 内核、无头任务、快照、渲染/导出与参数化 CAD。",
-    ),
-    "HyperFidel": (
-        "A local-first Hi-Fi music player and library for Windows, Linux and macOS: bit-perfect WASAPI/ASIO/ALSA output, native DSD, gapless playback and an MCP server.",
-        "面向 Windows / Linux / macOS 的本地 Hi-Fi 音乐播放器与曲库：WASAPI/ASIO/ALSA 比特完美输出、原生 DSD、无缝播放与 MCP 服务。",
-    ),
-    "flclash-ios": (
-        "An iOS port of FlClash (derived from concord-net/FlClash, GPL-3.0): full Flutter UI with a Rust Concord core and NetworkExtension packet tunnel.",
-        "FlClash 的 iOS 移植版（衍生自 concord-net/FlClash，GPL-3.0）：完整 Flutter 界面、Rust Concord 内核与 NetworkExtension 隧道。",
-    ),
+# Optional hand-written blurbs, keyed by repository name. Repositories missing
+# here fall back to the GitHub description.
+DESCRIPTIONS: dict[str, str] = {
+    "turtlebot4-nav-rrt-star-apf": "TurtleBot4 (ROS 2 Humble) navigation stack: RRT* global planning, Stanley path following and APF dynamic obstacle avoidance, with reports and rosbag data.",
+    "robotics-practice-labs": "ZJU Robotics I intensive training: SolidWorks/URDF modeling, kinematics and trajectory planning in CoppeliaSim, and real desktop-arm pick-and-place.",
+    "gamepad-input-recorder": "Read-only, high-frequency Xbox controller input recorder for research: up to 1000 Hz, microsecond timestamps, and a live SSE dashboard.",
+    "comfyui-image-studio": "Minimal Chinese web UI for local ComfyUI image generation (Krea 2, Z-Image, MOSS), tuned for 8 GB consumer GPUs and reachable from your phone.",
+    "ember-protocol": "A UE 5.8 mech arena showcasing an AI-generated asset pipeline: image model → Blender → Hunyuan3D meshes and PBR textures → Unreal Engine.",
+    "ai-nav": "DevAI Hub — a lightweight AI tools and developer navigation workbench in React 19, with in-site search, favorites and offline utilities.",
+    "opencode-blender-bridge": "OpenCode plugin that drives a live Blender session: viewport frames, Python kernel, headless workers, jobs, snapshots, render/export and parametric CAD.",
+    "HyperFidel": "A local-first Hi-Fi music player and library for Windows, Linux and macOS: bit-perfect WASAPI/ASIO/ALSA output, native DSD, gapless playback and an MCP server.",
+    "flclash-ios": "An iOS port of FlClash (derived from concord-net/FlClash, GPL-3.0): full Flutter UI with a Rust Concord core and NetworkExtension packet tunnel.",
+    "inference-research": "KV-cache quantization and eviction experiments for LLM inference on a single 8 GB GPU: reproducible benchmarks, FP8 calibration diagnostics, and an honest failure analysis.",
+    "qwen4-local-deployment": "Running Qwen4-35B-A3B locally on an 8 GB laptop (Windows + Ubuntu): experts 100% resident in VRAM + RAM, 512K context, ~100 tok/s decode, with full debugging notes.",
+    "cantonese-mac-app": "YueXue YueAi — an offline-first macOS Cantonese learning app with a custom Jyutping engine, neural pronunciation, illustrated scenarios, and an optional AI study companion.",
 }
 
 # Short tech line shown at the bottom-left of each card.
@@ -95,6 +76,9 @@ META: dict[str, str] = {
     "opencode-blender-bridge": "Blender · OpenCode",
     "HyperFidel": "Apache-2.0 · Audio",
     "flclash-ios": "iOS · GPL-3.0",
+    "inference-research": "vLLM · KV-cache",
+    "qwen4-local-deployment": "8 GB GPU · 512K ctx",
+    "cantonese-mac-app": "SwiftUI · macOS",
 }
 
 # Optional alternative link: repo -> (url, label).
@@ -102,18 +86,25 @@ EXTRA_LINKS: dict[str, tuple[str, str]] = {
     "ai-nav": ("https://ai-nav-wuuwuu26.vercel.app", "Live app"),
 }
 
+# Set to True to list only the repositories in META (with their descriptions from
+# DESCRIPTIONS). Leave False to auto-list every public, non-fork repository.
+CURATED = True
+CURATED_LIST = [
+    "turtlebot4-nav-rrt-star-apf", "robotics-practice-labs", "gamepad-input-recorder",
+    "comfyui-image-studio", "ember-protocol", "ai-nav",
+    "opencode-blender-bridge", "HyperFidel", "flclash-ios",
+    "inference-research", "cantonese-mac-app",
+]
+
+# Repositories that are not projects (the site itself) are skipped.
+EXCLUDE = {"wuuwuu26.github.io"}
+
 LANG_COLORS = {
     "Python": "#3572A5", "HTML": "#e34c26", "TypeScript": "#3178c6", "JavaScript": "#f1e05a",
     "C++": "#f34b7d", "C": "#555555", "Rust": "#dea584", "C#": "#178600", "Go": "#00ADD8",
     "Java": "#b07219", "Shell": "#89e051", "Swift": "#F05138", "Dart": "#00B4AB",
     "CSS": "#563d7c", "Jupyter Notebook": "#DA5B0B",
 }
-CATEGORY_LABELS = {"robotics": "Robotics", "vision": "Vision & AI", "tools": "Tools & Apps"}
-
-EXT_ICON = (
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" '
-    'stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>'
-)
 
 
 def gh_api(path: str) -> object:
@@ -125,35 +116,36 @@ def gh_api(path: str) -> object:
 
 def list_repos() -> list[dict]:
     repos = gh_api(f"users/{OWNER}/repos?per_page=100&type=owner")
-    return [r for r in repos if not r.get("fork") and not r.get("archived")]
+    return [r for r in repos if not r.get("fork") and not r.get("archived") and r["name"] not in EXCLUDE]
+
+
+def category_of(repo: dict) -> str:
+    name = repo["name"]
+    if name in CATEGORY_OVERRIDES:
+        return CATEGORY_OVERRIDES[name]
+    hay = " ".join([name.lower(), (repo.get("description") or "").lower()] + (repo.get("topics") or []))
+    for cat, pattern in CATEGORY_RULES:
+        if re.search(pattern, hay):
+            return cat
+    return "tools"
 
 
 def esc(text: str) -> str:
     return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 
-def render_repo(repo: dict) -> str:
+def render_repo(repo: dict, cat: str) -> str:
     name = repo["name"]
-    cat, _ = CATEGORIES[name]
-    desc = DESCRIPTIONS.get(name)
-    text = desc[0] if desc else esc(repo.get("description") or "")
-    if not text:
-        text = "No description yet."
+    text = esc(DESCRIPTIONS.get(name) or repo.get("description") or "") or "No description yet."
     language = repo.get("language") or "Repo"
     color = LANG_COLORS.get(language, "#58b8f5")
     meta = META.get(name) or f"{language} · {CATEGORY_LABELS[cat]}"
     url = esc(repo["html_url"])
     extra = EXTRA_LINKS.get(name)
     if extra:
-        go = (
-            f'<a class="go" href="{esc(extra[0])}" target="_blank" rel="noopener">'
-            f'<span>{esc(extra[1])}</span>{EXT_ICON}</a>'
-        )
+        go = f'<a class="go" href="{esc(extra[0])}" target="_blank" rel="noopener"><span>{esc(extra[1])}</span>{EXT_ICON}</a>'
     else:
-        go = (
-            f'<a class="go" href="{url}" target="_blank" rel="noopener">'
-            f'<span>Repo</span>{EXT_ICON}</a>'
-        )
+        go = f'<a class="go" href="{url}" target="_blank" rel="noopener"><span>Repo</span>{EXT_ICON}</a>'
     return (
         f'      <article class="repo" data-cat="{cat}">\n'
         f'        <div class="repo-top"><h4><a href="{url}" target="_blank" rel="noopener">{esc(name)}</a></h4>'
@@ -163,23 +155,34 @@ def render_repo(repo: dict) -> str:
         f'      </article>'
     )
 
+EXT_ICON = (
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" '
+    'stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>'
+)
 
-def build() -> tuple[str, int]:
+
+def build() -> tuple[str, dict[str, int]]:
     repos = list_repos()
-    by_name = {r["name"]: r for r in repos}
-    missing = [n for n in CATEGORIES if n not in by_name]
-    if missing:
-        print("warning: in CATEGORIES but not on GitHub: " + ", ".join(missing), file=sys.stderr)
-    ordered = sorted(
-        (by_name[n] for n in CATEGORIES if n in by_name),
-        key=lambda r: (CATEGORY_ORDER.index(CATEGORIES[r["name"]][0]), CATEGORIES[r["name"]][1]),
-    )
-    return "\n".join(render_repo(r) for r in ordered), len(ordered)
+    if CURATED:
+        wanted = set(CURATED_LIST)
+        repos = [r for r in repos if r["name"] in wanted]
+    grouped: dict[str, list[dict]] = {c: [] for c in CATEGORY_ORDER}
+    for r in repos:
+        grouped[category_of(r)].append(r)
+    for c in grouped:
+        grouped[c].sort(key=lambda r: r.get("pushed_at") or "", reverse=True)
+    cards: list[str] = []
+    counts: dict[str, int] = {}
+    for c in CATEGORY_ORDER:
+        for r in grouped[c]:
+            cards.append(render_repo(r, c))
+        counts[c] = len(grouped[c])
+    return "\n".join(cards), counts
 
 
 def update(check: bool) -> int:
     html = INDEX.read_text(encoding="utf-8")
-    block, count = build()
+    block, counts = build()
     new = html
     pattern = r"<!-- REPOS:START -->.*?<!-- REPOS:END -->"
     if not re.search(pattern, new, flags=re.S):
@@ -193,7 +196,8 @@ def update(check: bool) -> int:
         print("index.html is up to date")
         return 0
     INDEX.write_text(new, encoding="utf-8", newline="\n")
-    print(f"updated {count} repositories in {INDEX.name}")
+    total = sum(counts.values())
+    print(f"updated {total} repositories in {INDEX.name}: " + ", ".join(f"{k}={v}" for k, v in counts.items()))
     return 0
 
 
