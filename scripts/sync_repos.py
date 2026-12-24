@@ -93,7 +93,7 @@ CURATED_LIST = [
     "turtlebot4-nav-rrt-star-apf", "robotics-practice-labs", "gamepad-input-recorder",
     "comfyui-image-studio", "ember-protocol", "ai-nav",
     "opencode-blender-bridge", "HyperFidel", "flclash-ios",
-    "inference-research", "cantonese-mac-app",
+    "inference-research", "qwen4-local-deployment", "cantonese-mac-app",
 ]
 
 # Repositories that are not projects (the site itself) are skipped.
