@@ -1,5 +1,5 @@
-<!DOCTYPE html>
-<html lang="en" data-lang="en">
+﻿<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,8 +9,8 @@
 <meta property="og:title" content="Dwyane Luo — Robotics · Computer Vision · Embodied AI">
 <meta property="og:description" content="I build embodied systems that perceive, plan, and act — in simulation, on real hardware, and in the browser.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://wuuwuu26.github.io/">
-<meta property="og:image" content="https://wuuwuu26.github.io/assets/hero-motion-v2.webp">
+<meta property="og:url" content="https://wuuwuu26.github.io/dwyaneluo.github.io/">
+<meta property="og:image" content="https://wuuwuu26.github.io/dwyaneluo.github.io/assets/hero-motion-v2.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1226'/%3E%3Ctext x='32' y='44' font-family='Inter,Segoe UI,Arial,sans-serif' font-weight='800' font-size='34' fill='%2358b8f5' text-anchor='middle'%3EDL%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,7 +24,6 @@
   --font:'Inter','Segoe UI',system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
   --mono:'JetBrains Mono','Cascadia Code',ui-monospace,Consolas,monospace;
 }
-html[data-lang="zh"]{--font:'Inter','PingFang SC','Microsoft YaHei','Noto Sans SC','Segoe UI',system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.65;overflow-x:hidden}
@@ -34,7 +33,6 @@ img{max-width:100%;display:block}
 .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 28px}
 
 /* language switching */
-html[data-lang="zh"] [data-l="en"], html[data-lang="en"] [data-l="zh"]{display:none!important}
 
 /* top bar */
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(7,11,22,.72);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
@@ -67,7 +65,7 @@ html[data-lang="zh"] [data-l="en"], html[data-lang="en"] [data-l="zh"]{display:n
 .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent-3);box-shadow:0 0 0 4px rgba(52,211,166,.18)}
 .hero h1{font-size:clamp(44px,7vw,82px);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:0 0 10px}
 .hero h1 .grad{background:linear-gradient(100deg,#fff 0%,#bfe3ff 45%,#a99bff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .tag{font-size:clamp(19px,2.3vw,26px);font-weight:500;color:var(--muted);margin:0 0 22px;letter-spacing:-.01em;display:grid;gap:.35em;align-items:center}
+.hero .tag{font-size:clamp(19px,2.3vw,26px);font-weight:500;color:var(--muted);margin:0 0 22px;letter-spacing:-.01em;display:flex;flex-wrap:wrap;gap:.3em .55em;align-items:center}
 .hero .tag b{color:var(--text);font-weight:600}
 .hero .tag .arrow{color:var(--accent);font-weight:400}
 .hero-lede{max-width:680px;font-size:17.5px;color:#c4d0e6;margin:0 0 28px}
@@ -267,17 +265,13 @@ footer{padding:28px 0 44px;color:var(--faint);font-size:13.5px}
   <div class="wrap nav-in">
     <a class="brand" href="#top" aria-label="Dwyane Luo — home"><img class="logo" src="assets/avatar.png" width="32" height="32" alt="">Dwyane Luo<small>wuuwuu26.github.io</small></a>
     <nav class="links" id="links" aria-label="Main">
-      <a href="#about"><span data-l="en">About</span><span data-l="zh">关于</span></a>
-      <a href="#work"><span data-l="en">Work</span><span data-l="zh">项目</span></a>
-      <a href="#more"><span data-l="en">More</span><span data-l="zh">更多仓库</span></a>
-      <a href="#toolbox"><span data-l="en">Toolbox</span><span data-l="zh">技术栈</span></a>
-      <a href="#contact"><span data-l="en">Contact</span><span data-l="zh">联系</span></a>
+      <a href="#about"><span>About</span></a>
+      <a href="#work"><span>Work</span></a>
+      <a href="#more"><span>More</span></a>
+      <a href="#toolbox"><span>Toolbox</span></a>
+      <a href="#contact"><span>Contact</span></a>
     </nav>
     <div class="nav-right">
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-setlang="en" aria-pressed="true">EN</button>
-        <button type="button" data-setlang="zh" aria-pressed="false">中文</button>
-      </div>
       <button class="icon-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
@@ -289,27 +283,26 @@ footer{padding:28px 0 44px;color:var(--faint);font-size:13.5px}
   <div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-head">
-    <div class="hero-head">
       <div class="hero-copy">
-    <p class="eyebrow"><span class="dot"></span><span data-l="en">Zhejiang University · Robotics &amp; Embodied AI</span><span data-l="zh">浙江大学 · 机器人与具身智能</span></p>
+    <p class="eyebrow"><span class="dot"></span><span>Zhejiang University · Robotics &amp; Embodied AI</span></p>
     <h1><span class="grad">Dwyane Luo</span></h1>
-    <p class="tag"><span data-l="en"><b>Perception</b> <span class="arrow">→</span> <b>Planning</b> <span class="arrow">→</span> <b>Action</b></span><span data-l="zh"><b>感知</b> <span class="arrow">→</span> <b>规划</b> <span class="arrow">→</span> <b>行动</b></span></p>
-    <p class="hero-lede" data-l="en">I build embodied systems that <strong>perceive, plan, and act</strong> — in simulation, on real hardware, and in the browser. My work spans ROS-based manipulation, learning-based UAV navigation, and vision-language-action models.</p>
-    <p class="hero-lede" data-l="zh">我搭建能够<strong>感知、规划并行动</strong>的具身系统——在仿真里、在真实硬件上、也在浏览器中。工作涵盖基于 ROS 的机械臂操作、基于学习的无人机自主导航，以及视觉-语言-动作（VLA）模型。</p>
+    <p class="tag"><b>Perception</b> <span class="arrow">→</span> <b>Planning</b> <span class="arrow">→</span> <b>Action</b></p>
+    <p class="hero-lede">I build embodied systems that <strong>perceive, plan, and act</strong> — in simulation, on real hardware, and in the browser. My work spans ROS-based manipulation, learning-based UAV navigation, and vision-language-action models.</p>
+    
     <div class="hero-actions">
-      <a class="btn primary" href="#work"><span data-l="en">View selected work</span><span data-l="zh">查看代表项目</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn primary" href="#work"><span>View selected work</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn" href="https://github.com/wuuwuu26" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.9 18.3 5.2 18.3 5.2c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>GitHub @wuuwuu26</a>
     </div>
     <div class="socials">
       <a href="https://github.com/wuuwuu26" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0-1-.3-3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.9 18.3 5.2 18.3 5.2c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>GitHub @wuuwuu26</a>
       <a href="https://huggingface.co/Dwyane" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-4.2 8.2a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6Zm8.4 0a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6ZM7.4 14.3c1.1 1.4 2.6 2.1 4.6 2.1s3.5-.7 4.6-2.1l.9 1.2c-1.4 1.6-3.3 2.5-5.5 2.5s-4.1-.9-5.5-2.5l.9-1.2Z"/></svg>Hugging Face</a>
       <a href="mailto:luodwyane@gmail.com"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>luodwyane@gmail.com</a>
-      <a href="#contact"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11.5a7 7 0 1 0-14 0C5 15.4 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg><span data-l="en">Hangzhou, China</span><span data-l="zh">中国 · 杭州</span></a>
+      <a href="#contact"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11.5a7 7 0 1 0-14 0C5 15.4 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.4"/></svg><span>Hangzhou, China</span></a>
     </div>
       </div>
       <div class="hero-visual">
       <div class="hero-shot"><img src="assets/hero-motion-v2.webp" width="1200" height="400" alt="Dwyane Luo — Robotics, Computer Vision, Embodied AI"></div>
-      <div class="hero-caption"><span data-l="en">wuuwuu26.github.io</span><span data-l="zh">wuuwuu26.github.io</span><span>Robotics · Vision · Embodied AI</span></div>
+      <div class="hero-caption"><span>wuuwuu26.github.io/dwyaneluo.github.io</span><span>Robotics · Vision · Embodied AI</span></div>
       </div>
       <div class="hero-avatar"><img src="assets/avatar.png" width="460" height="460" alt="Dwyane Luo"></div>
     </div>
@@ -321,45 +314,45 @@ footer{padding:28px 0 44px;color:var(--faint);font-size:13.5px}
   <div class="wrap">
     <div class="sec-head reveal">
       <div>
-        <p class="sec-kicker" data-l="en">01 — About</p><p class="sec-kicker" data-l="zh">01 — 关于</p>
-        <h2 class="sec-title" data-l="en">Building systems that close the loop</h2><h2 class="sec-title" data-l="zh">让感知、决策与执行形成闭环</h2>
+        <p class="sec-kicker">01 — About</p>
+        <h2 class="sec-title">Building systems that close the loop</h2>
       </div>
-      <p class="sec-sub" data-l="en">From kinematically feasible robot motion to video-rate neural control.</p>
-      <p class="sec-sub" data-l="zh">从运动学上可行的机器人动作，到实时神经网络控制。</p>
+      <p class="sec-sub">From kinematically feasible robot motion to video-rate neural control.</p>
+      
     </div>
     <div class="about-grid">
       <div class="about-card reveal">
-        <p data-l="en">I am an undergraduate researcher in robotics at <strong>Zhejiang University</strong>. My interest is in embodied intelligence: how a robot perceives its environment, plans a feasible motion, and acts on it — whether that is a Panda arm stacking voxel terrain, a drone weaving through photorealistic 3D cities, or a 6B vision-language-action model learning to manipulate objects.</p>
-        <p data-l="zh">我是<strong>浙江大学</strong>的一名机器人方向本科生研究者。我关注具身智能：机器人如何感知环境、规划可行运动并付诸行动——无论是 Panda 机械臂逐块堆出体素地形、无人机穿行于逼真的 3D 城市，还是 6B 参数的视觉-语言-动作模型学习操作物体。</p>
-        <p data-l="en">I enjoy work that reaches the whole stack — a paper idea becomes a reproducible pipeline, a working demo, and an open repository with clear documentation. Along the way I also build tools for simulation, rendering, and research instrumentation.</p>
-        <p data-l="zh">我喜欢贯通整个链路的工作——一个想法最终成为可复现的流水线、能运行的演示，以及文档清晰的开放仓库。过程中我也会构建用于仿真、渲染与实验数据采集的工具。</p>
+        <p>I am an undergraduate researcher in robotics at <strong>Zhejiang University</strong>. My interest is in embodied intelligence: how a robot perceives its environment, plans a feasible motion, and acts on it — whether that is a Panda arm stacking voxel terrain, a drone weaving through photorealistic 3D cities, or a 6B vision-language-action model learning to manipulate objects.</p>
+        
+        <p>I enjoy work that reaches the whole stack — a paper idea becomes a reproducible pipeline, a working demo, and an open repository with clear documentation. Along the way I also build tools for simulation, rendering, and research instrumentation.</p>
+        
         <ul class="facts">
-          <li><span class="k en">Affiliation</span><span class="k zh">单位</span><span data-l="en">Zhejiang University</span><span data-l="zh">浙江大学</span></li>
-          <li><span class="k en">Location</span><span class="k zh">地点</span><span data-l="en">Hangzhou, China</span><span data-l="zh">中国 · 杭州</span></li>
-          <li><span class="k en">Focus</span><span class="k zh">方向</span><span data-l="en">Manipulation · UAV autonomy · Robot learning · Vision</span><span data-l="zh">机械臂操作 · 无人机自主 · 机器人学习 · 视觉</span></li>
-          <li><span class="k en">Email</span><span class="k zh">邮箱</span><a href="mailto:luodwyane@gmail.com" style="color:var(--accent)">luodwyane@gmail.com</a></li>
+          <li><span class="k">Affiliation</span><span>Zhejiang University</span></li>
+          <li><span class="k">Location</span><span>Hangzhou, China</span></li>
+          <li><span class="k">Focus</span><span>Manipulation · UAV autonomy · Robot learning · Vision</span></li>
+          <li><span class="k">Email</span><a href="mailto:luodwyane@gmail.com" style="color:var(--accent)">luodwyane@gmail.com</a></li>
         </ul>
       </div>
       <div class="areas reveal" style="transition-delay:.08s">
         <div class="area c1">
           <div class="area-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V8l4-4h8l4 4v12"/><path d="M4 20h16M9 12h6M9 16h6"/></svg></div>
-          <div><h3 data-l="en">Manipulation</h3><h3 data-l="zh">机械臂操作</h3><p data-l="en">ROS Noetic · MoveIt · Franka Panda · motion planning</p><p data-l="zh">ROS Noetic · MoveIt · Franka Panda · 运动规划</p></div>
+          <div><h3>Manipulation</h3><p>ROS Noetic · MoveIt · Franka Panda · motion planning</p></div>
         </div>
         <div class="area c2">
           <div class="area-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 8v8l8 5 8-5V8l-8-5Z"/><path d="M4 8l8 5 8-5M12 13v8"/></svg></div>
-          <div><h3 data-l="en">Autonomous flight</h3><h3 data-l="zh">自主飞行</h3><p data-l="en">YOPO · 3D Tiles · depth estimation · obstacle avoidance</p><p data-l="zh">YOPO · 3D Tiles · 深度估计 · 避障</p></div>
+          <div><h3>Autonomous flight</h3><p>YOPO · 3D Tiles · depth estimation · obstacle avoidance</p></div>
         </div>
         <div class="area c3">
           <div class="area-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2 19 19M19 5l-2.8 2.8M7.8 16.2 5 19"/></svg></div>
-          <div><h3 data-l="en">Robot learning</h3><h3 data-l="zh">机器人学习</h3><p data-l="en">VLA fine-tuning · LoRA · imitation learning</p><p data-l="zh">VLA 微调 · LoRA · 模仿学习</p></div>
+          <div><h3>Robot learning</h3><p>VLA fine-tuning · LoRA · imitation learning</p></div>
         </div>
         <div class="area c4">
           <div class="area-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></div>
-          <div><h3 data-l="en">Computer vision</h3><h3 data-l="zh">计算机视觉</h3><p data-l="en">Monocular depth · MVSNet · CNN classification</p><p data-l="zh">单目深度 · MVSNet · CNN 分类</p></div>
+          <div><h3>Computer vision</h3><p>Monocular depth · MVSNet · CNN classification</p></div>
         </div>
         <div class="area c5">
           <div class="area-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10 7h4M10 11h4M11 17h2"/></svg></div>
-          <div><h3 data-l="en">Interaction</h3><h3 data-l="zh">交互与系统</h3><p data-l="en">Gesture interfaces · high-rate input capture · creative tooling</p><p data-l="zh">手势交互 · 高频输入采集 · 创作工具</p></div>
+          <div><h3>Interaction</h3><p>Gesture interfaces · high-rate input capture · creative tooling</p></div>
         </div>
       </div>
     </div>
@@ -373,11 +366,11 @@ footer{padding:28px 0 44px;color:var(--faint);font-size:13.5px}
   <div class="wrap">
     <div class="sec-head reveal">
       <div>
-        <p class="sec-kicker" data-l="en">02 — Selected work</p><p class="sec-kicker" data-l="zh">02 — 代表项目</p>
-        <h2 class="sec-title" data-l="en">Featured projects</h2><h2 class="sec-title" data-l="zh">代表项目</h2>
+        <p class="sec-kicker">02 — Selected work</p>
+        <h2 class="sec-title">Featured projects</h2>
       </div>
-      <p class="sec-sub" data-l="en">Six projects across autonomous flight, robot learning, manipulation, vision and interaction — each with source, reports, and where available, live demos.</p>
-      <p class="sec-sub" data-l="zh">六个项目，横跨自主飞行、机器人学习、机械臂操作、视觉与交互——每个都有源码、报告，部分带有在线演示。</p>
+      <p class="sec-sub">Six projects across autonomous flight, robot learning, manipulation, vision and interaction — each with source, reports, and where available, live demos.</p>
+      
     </div>
 
     <div class="cards">
@@ -387,12 +380,12 @@ footer{padding:28px 0 44px;color:var(--faint);font-size:13.5px}
         <div class="card-body">
           <div class="card-top"><span class="chip autonomy">Autonomous Flight</span><span class="card-idx">01</span></div>
           <h3><a href="https://github.com/wuuwuu26/MindCloud_World_Fly_with_YOPO" target="_blank" rel="noopener">MindCloud World Fly with YOPO</a></h3>
-          <p data-l="en">An FPV drone flying through Google <strong>Photorealistic 3D Tiles</strong> in the browser, steered by autonomous, 3D obstacle-avoiding navigation from a 360° panoramic camera and depth estimation.</p>
-          <p data-l="zh">一个在浏览器中穿行于 Google <strong>Photorealistic 3D Tiles</strong> 的 FPV 无人机仿真，借助 360° 全景相机与深度估计实现端到端自主导航与三维避障。</p>
+          <p>An FPV drone flying through Google <strong>Photorealistic 3D Tiles</strong> in the browser, steered by autonomous, 3D obstacle-avoiding navigation from a 360° panoramic camera and depth estimation.</p>
+          
           <div class="card-foot"><span class="tag">YOPO</span><span class="tag">3D Tiles</span><span class="tag">Cesium</span><span class="tag">TensorRT</span><span class="tag">Docker</span></div>
           <div class="card-links">
-            <a href="https://wuuwuu26.github.io/MindCloud_World_Fly_with_YOPO/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4V8Z"/></svg><span data-l="en">Live demo</span><span data-l="zh">在线演示</span></a>
-            <a class="ghost" href="https://wuuwuu26.github.io/MindCloud_World_Fly_with_YOPO/video_en.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3V9Z"/></svg><span data-l="en">Videos</span><span data-l="zh">演示视频</span></a>
+            <a href="https://wuuwuu26.github.io/MindCloud_World_Fly_with_YOPO/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4V8Z"/></svg><span>Live demo</span></a>
+            <a class="ghost" href="https://wuuwuu26.github.io/MindCloud_World_Fly_with_YOPO/video_en.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3V9Z"/></svg><span>Videos</span></a>
             <a class="ghost" href="https://github.com/wuuwuu26/MindCloud_World_Fly_with_YOPO" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0-1-.3-3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.9 18.3 5.2 18.3 5.2c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>Code</a>
           </div>
         </div></div>
@@ -404,15 +397,15 @@ footer{padding:28px 0 44px;color:var(--faint);font-size:13.5px}
         <div class="card-body">
           <div class="card-top"><span class="chip learning">Robot Learning</span><span class="card-idx">02</span></div>
           <h3><a href="https://github.com/wuuwuu26/lingbot-vla-lora_tuned_1500" target="_blank" rel="noopener">LingBot-VLA LoRA</a></h3>
-          <p data-l="en">LoRA fine-tuning of a <strong>6B vision-language-action model</strong> on RoboTwin 2.0 (all 50 manipulation tasks). The tuned checkpoint lifts seen-task success from 48.6% to 62.8% and unseen-task success to 37.0%.</p>
-          <p data-l="zh">在 RoboTwin 2.0 全部 50 个操作任务上对一个 <strong>6B 视觉-语言-动作模型</strong> 做 LoRA 微调：可见任务成功率从 48.6% 提升到 62.8%，随机化（未见）任务达到 37.0%。</p>
+          <p>LoRA fine-tuning of a <strong>6B vision-language-action model</strong> on RoboTwin 2.0 (all 50 manipulation tasks). The tuned checkpoint lifts seen-task success from 48.6% to 62.8% and unseen-task success to 37.0%.</p>
+          
           <div class="stat-row">
-            <div class="stat"><b>62.8%</b><span data-l="en">seen · 50 tasks</span><span data-l="zh">可见 · 50 任务</span></div>
-            <div class="stat"><b>37.0%</b><span data-l="en">unseen · randomized</span><span data-l="zh">未见 · 随机化</span></div>
+            <div class="stat"><b>62.8%</b><span>seen · 50 tasks</span></div>
+            <div class="stat"><b>37.0%</b><span>unseen · randomized</span></div>
           </div>
           <div class="card-foot"><span class="tag">PyTorch</span><span class="tag">LoRA r64</span><span class="tag">VLA</span><span class="tag">RoboTwin 2.0</span></div>
           <div class="card-links">
-            <a href="https://huggingface.co/Dwyane/lingbot-vla-lora_tuned_1500" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg><span data-l="en">Model weights</span><span data-l="zh">模型权重</span></a>
+            <a href="https://huggingface.co/Dwyane/lingbot-vla-lora_tuned_1500" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg><span>Model weights</span></a>
             <a class="ghost" href="https://github.com/wuuwuu26/lingbot-vla-lora_tuned_1500" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0-1-.3-3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.9 18.3 5.2 18.3 5.2c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>Code</a>
           </div>
         </div></div>
@@ -424,11 +417,11 @@ footer{padding:28px 0 44px;color:var(--faint);font-size:13.5px}
         <div class="card-body">
           <div class="card-top"><span class="chip robotics">Robotic Manipulation</span><span class="card-idx">03</span></div>
           <h3><a href="https://github.com/wuuwuu26/ros-moveit-terrain-builder" target="_blank" rel="noopener">ROS + MoveIt Terrain Builder</a></h3>
-          <p data-l="en">A <strong>Franka Emika Panda</strong> 7-DoF arm converts a contour map into a height matrix and stacks 2 cm cubes into a 32 × 32 × 8 voxel terrain in ROS Noetic + MoveIt, with collision-safe columns and accurate Cartesian placement.</p>
-          <p data-l="zh"><strong>Franka Emika Panda</strong> 七自由度机械臂把等高线图转换为高度矩阵，在 ROS Noetic + MoveIt 中逐块堆出 32 × 32 × 8 体素地形，具备防碰撞立柱管理与精确的笛卡尔放置。</p>
+          <p>A <strong>Franka Emika Panda</strong> 7-DoF arm converts a contour map into a height matrix and stacks 2 cm cubes into a 32 × 32 × 8 voxel terrain in ROS Noetic + MoveIt, with collision-safe columns and accurate Cartesian placement.</p>
+          
           <div class="card-foot"><span class="tag">ROS Noetic</span><span class="tag">MoveIt</span><span class="tag">Franka</span><span class="tag">Python</span></div>
           <div class="card-links">
-            <a href="https://github.com/wuuwuu26/ros-moveit-terrain-builder" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 5l6 6h10"/></svg><span data-l="en">Demo video &amp; report</span><span data-l="zh">演示视频与报告</span></a>
+            <a href="https://github.com/wuuwuu26/ros-moveit-terrain-builder" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 5l6 6h10"/></svg><span>Demo video &amp; report</span></a>
             <a class="ghost" href="https://github.com/wuuwuu26/ros-moveit-terrain-builder" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0-1-.3-3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.9 18.3 5.2 18.3 5.2c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>Code</a>
           </div>
         </div></div>
@@ -440,11 +433,11 @@ footer{padding:28px 0 44px;color:var(--faint);font-size:13.5px}
         <div class="card-body">
           <div class="card-top"><span class="chip autonomy">Autonomous Systems</span><span class="card-idx">04</span></div>
           <h3><a href="https://github.com/wuuwuu26/integrated-simulation" target="_blank" rel="noopener">Integrated Simulation</a></h3>
-          <p data-l="en">One ROS Noetic world uniting ZJU-FAST-Lab's <strong>EGO-Planner</strong>, <strong>Elastic-Tracker</strong> and <strong>Fast-Perching</strong> in a single 40 × 40 × 3 m obstacle course, launched with one script for side-by-side comparison.</p>
-          <p data-l="zh">在同一个 ROS Noetic 仿真环境中集成 ZJU-FAST-Lab 的 <strong>EGO-Planner</strong>、<strong>Elastic-Tracker</strong> 与 <strong>Fast-Perching</strong>，统一 40 × 40 × 3 m 障碍场景，一键脚本启动，便于横向对比。</p>
+          <p>One ROS Noetic world uniting ZJU-FAST-Lab's <strong>EGO-Planner</strong>, <strong>Elastic-Tracker</strong> and <strong>Fast-Perching</strong> in a single 40 × 40 × 3 m obstacle course, launched with one script for side-by-side comparison.</p>
+          
           <div class="card-foot"><span class="tag">ROS Noetic</span><span class="tag">C++</span><span class="tag">Gazebo</span><span class="tag">UAV</span></div>
           <div class="card-links">
-            <a href="https://github.com/wuuwuu26/integrated-simulation" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3V9Z"/></svg><span data-l="en">Simulation demos</span><span data-l="zh">仿真演示</span></a>
+            <a href="https://github.com/wuuwuu26/integrated-simulation" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3V9Z"/></svg><span>Simulation demos</span></a>
             <a class="ghost" href="https://github.com/wuuwuu26/integrated-simulation" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0-1-.3-3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.9 18.3 5.2 18.3 5.2c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>Code</a>
           </div>
         </div></div>
@@ -456,11 +449,11 @@ footer{padding:28px 0 44px;color:var(--faint);font-size:13.5px}
         <div class="card-body">
           <div class="card-top"><span class="chip vision">Computer Vision</span><span class="card-idx">05</span></div>
           <h3><a href="https://github.com/wuuwuu26/machine-vision-labs" target="_blank" rel="noopener">Machine Vision Labs</a></h3>
-          <p data-l="en">Three self-contained experiments: monocular depth estimation with Depth Anything V2, multi-view stereo 3D reconstruction with MVSNet, and CNN classification from ResNet to knowledge distillation.</p>
-          <p data-l="zh">三组独立实验：基于 Depth Anything V2 的单目深度估计、基于 MVSNet 的多视图三维重建，以及从 ResNet 到知识蒸馏的 CNN 图像分类。</p>
+          <p>Three self-contained experiments: monocular depth estimation with Depth Anything V2, multi-view stereo 3D reconstruction with MVSNet, and CNN classification from ResNet to knowledge distillation.</p>
+          
           <div class="card-foot"><span class="tag">PyTorch</span><span class="tag">Depth Anything V2</span><span class="tag">MVSNet</span><span class="tag">OpenCV</span></div>
           <div class="card-links">
-            <a href="https://github.com/wuuwuu26/machine-vision-labs" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 5l6 6h10"/></svg><span data-l="en">Reports &amp; code</span><span data-l="zh">报告与代码</span></a>
+            <a href="https://github.com/wuuwuu26/machine-vision-labs" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4zM4 5l6 6h10"/></svg><span>Reports &amp; code</span></a>
             <a class="ghost" href="https://github.com/wuuwuu26/machine-vision-labs" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0-1-.3-3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.9 18.3 5.2 18.3 5.2c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>Code</a>
           </div>
         </div></div>
@@ -472,8 +465,8 @@ footer{padding:28px 0 44px;color:var(--faint);font-size:13.5px}
         <div class="card-body">
           <div class="card-top"><span class="chip interaction">Gesture Interaction</span><span class="card-idx">06</span></div>
           <h3><a href="https://github.com/wuuwuu26/piano_game" target="_blank" rel="noopener">Gesture Piano</a></h3>
-          <p data-l="en">A contactless ten-finger rhythm game on <strong>Raspberry Pi 5</strong>. MediaPipe Hands tracks both hands, bends the right finger to hit a note, and fist-closes to click, played with real 88-key piano samples.</p>
-          <p data-l="zh">运行于 <strong>树莓派 5</strong> 的无接触十指节奏游戏：MediaPipe Hands 同时追踪双手，弯曲对应手指击打音符、握拳点击菜单，并使用真实 88 键钢琴采样。</p>
+          <p>A contactless ten-finger rhythm game on <strong>Raspberry Pi 5</strong>. MediaPipe Hands tracks both hands, bends the right finger to hit a note, and fist-closes to click, played with real 88-key piano samples.</p>
+          
           <div class="card-foot"><span class="tag">MediaPipe</span><span class="tag">Pygame</span><span class="tag">Raspberry Pi 5</span></div>
           <div class="card-links">
             <a href="https://github.com/wuuwuu26/piano_game" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0-1-.3-3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.9 18.3 5.2 18.3 5.2c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>Code</a>
@@ -491,135 +484,68 @@ footer{padding:28px 0 44px;color:var(--faint);font-size:13.5px}
   <div class="wrap">
     <div class="sec-head reveal">
       <div>
-        <p class="sec-kicker" data-l="en">03 — More from GitHub</p><p class="sec-kicker" data-l="zh">03 — GitHub 更多仓库</p>
-        <h2 class="sec-title" data-l="en">Everything else I've built</h2><h2 class="sec-title" data-l="zh">其余公开仓库</h2>
+        <p class="sec-kicker">03 — More from GitHub</p>
+        <h2 class="sec-title">Everything else I've built</h2>
       </div>
-      <p class="sec-sub" data-l="en">Coursework, research instruments, developer tools and side projects, all on GitHub. Filter by area.</p>
-      <p class="sec-sub" data-l="zh">课程实践、研究工具、开发工具与副业项目，全部在 GitHub 上。可按方向筛选。</p>
+      <p class="sec-sub">Coursework, research instruments, developer tools and side projects, all on GitHub. Filter by area.</p>
+      
     </div>
 
     <div class="filters reveal" role="group" aria-label="Filter repositories">
-      <button type="button" data-filter="all" aria-pressed="true"><span data-l="en">All</span><span data-l="zh">全部</span><span class="n" data-count="all">09</span></button>
-      <button type="button" data-filter="robotics" aria-pressed="false"><span data-l="en">Robotics</span><span data-l="zh">机器人</span><span class="n" data-count="robotics">03</span></button>
-      <button type="button" data-filter="vision" aria-pressed="false"><span data-l="en">Vision &amp; AI</span><span data-l="zh">视觉与 AI</span><span class="n" data-count="vision">03</span></button>
-      <button type="button" data-filter="tools" aria-pressed="false"><span data-l="en">Tools &amp; Apps</span><span data-l="zh">工具与应用</span><span class="n" data-count="tools">03</span></button>
+      <button type="button" data-filter="all" aria-pressed="true"><span>All</span><span class="n" data-count="all">09</span></button>
+      <button type="button" data-filter="robotics" aria-pressed="false"><span>Robotics</span><span class="n" data-count="robotics">03</span></button>
+      <button type="button" data-filter="vision" aria-pressed="false"><span>Vision &amp; AI</span><span class="n" data-count="vision">03</span></button>
+      <button type="button" data-filter="tools" aria-pressed="false"><span>Tools &amp; Apps</span><span class="n" data-count="tools">03</span></button>
     </div>
 
     <div class="repo-grid" id="repoGrid">
       <!-- REPOS:START -->
       <article class="repo" data-cat="robotics">
         <div class="repo-top"><h4><a href="https://github.com/wuuwuu26/turtlebot4-nav-rrt-star-apf" target="_blank" rel="noopener">turtlebot4-nav-rrt-star-apf</a></h4><span class="lang"><span class="dot" style="background:#e34c26"></span>HTML</span></div>
-        <p data-l="en">TurtleBot4 (ROS 2 Humble) navigation stack: RRT* global planning, Stanley path following and APF dynamic obstacle avoidance, with reports and rosbag data.</p>
-        <p data-l="zh"></p>
-        <div class="repo-meta"><span>ROS 2 · TurtleBot4</span><a class="go" href="https://github.com/wuuwuu26/turtlebot4-nav-rrt-star-apf" target="_blank" rel="noopener"><span data-l="en">Repo</span><span data-l="zh">仓库</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+        <p>TurtleBot4 (ROS 2 Humble) navigation stack: RRT* global planning, Stanley path following and APF dynamic obstacle avoidance, with reports and rosbag data.</p>
+        <div class="repo-meta"><span>ROS 2 · TurtleBot4</span><a class="go" href="https://github.com/wuuwuu26/turtlebot4-nav-rrt-star-apf" target="_blank" rel="noopener"><span>Repo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
       </article>
       <article class="repo" data-cat="robotics">
         <div class="repo-top"><h4><a href="https://github.com/wuuwuu26/robotics-practice-labs" target="_blank" rel="noopener">robotics-practice-labs</a></h4><span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span></div>
-        <p data-l="en">ZJU Robotics I intensive training: SolidWorks/URDF modeling, kinematics and trajectory planning in CoppeliaSim, and real desktop-arm pick-and-place.</p>
-        <p data-l="zh"></p>
-        <div class="repo-meta"><span>URDF · Kinematics</span><a class="go" href="https://github.com/wuuwuu26/robotics-practice-labs" target="_blank" rel="noopener"><span data-l="en">Repo</span><span data-l="zh">仓库</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+        <p>ZJU Robotics I intensive training: SolidWorks/URDF modeling, kinematics and trajectory planning in CoppeliaSim, and real desktop-arm pick-and-place.</p>
+        <div class="repo-meta"><span>URDF · Kinematics</span><a class="go" href="https://github.com/wuuwuu26/robotics-practice-labs" target="_blank" rel="noopener"><span>Repo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
       </article>
       <article class="repo" data-cat="robotics">
         <div class="repo-top"><h4><a href="https://github.com/wuuwuu26/gamepad-input-recorder" target="_blank" rel="noopener">gamepad-input-recorder</a></h4><span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span></div>
-        <p data-l="en">Read-only, high-frequency Xbox controller input recorder for research: up to 1000 Hz, microsecond timestamps, and a live SSE dashboard.</p>
-        <p data-l="zh"></p>
-        <div class="repo-meta"><span>Windows · XInput</span><a class="go" href="https://github.com/wuuwuu26/gamepad-input-recorder" target="_blank" rel="noopener"><span data-l="en">Repo</span><span data-l="zh">仓库</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+        <p>Read-only, high-frequency Xbox controller input recorder for research: up to 1000 Hz, microsecond timestamps, and a live SSE dashboard.</p>
+        <div class="repo-meta"><span>Windows · XInput</span><a class="go" href="https://github.com/wuuwuu26/gamepad-input-recorder" target="_blank" rel="noopener"><span>Repo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
       </article>
       <article class="repo" data-cat="vision">
         <div class="repo-top"><h4><a href="https://github.com/wuuwuu26/comfyui-image-studio" target="_blank" rel="noopener">comfyui-image-studio</a></h4><span class="lang"><span class="dot" style="background:#e34c26"></span>HTML</span></div>
-        <p data-l="en">Minimal Chinese web UI for local ComfyUI image generation (Krea 2, Z-Image, MOSS), tuned for 8 GB consumer GPUs and reachable from your phone.</p>
-        <p data-l="zh"></p>
-        <div class="repo-meta"><span>ComfyUI · 8 GB</span><a class="go" href="https://github.com/wuuwuu26/comfyui-image-studio" target="_blank" rel="noopener"><span data-l="en">Repo</span><span data-l="zh">仓库</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+        <p>Minimal Chinese web UI for local ComfyUI image generation (Krea 2, Z-Image, MOSS), tuned for 8 GB consumer GPUs and reachable from your phone.</p>
+        <div class="repo-meta"><span>ComfyUI · 8 GB</span><a class="go" href="https://github.com/wuuwuu26/comfyui-image-studio" target="_blank" rel="noopener"><span>Repo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
       </article>
       <article class="repo" data-cat="vision">
         <div class="repo-top"><h4><a href="https://github.com/wuuwuu26/ember-protocol" target="_blank" rel="noopener">ember-protocol</a></h4><span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span></div>
-        <p data-l="en">A UE 5.8 mech arena showcasing an AI-generated asset pipeline: image model → Blender → Hunyuan3D meshes and PBR textures → Unreal Engine.</p>
-        <p data-l="zh"></p>
-        <div class="repo-meta"><span>UE 5.8 · Hunyuan3D</span><a class="go" href="https://github.com/wuuwuu26/ember-protocol" target="_blank" rel="noopener"><span data-l="en">Repo</span><span data-l="zh">仓库</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+        <p>A UE 5.8 mech arena showcasing an AI-generated asset pipeline: image model → Blender → Hunyuan3D meshes and PBR textures → Unreal Engine.</p>
+        <div class="repo-meta"><span>UE 5.8 · Hunyuan3D</span><a class="go" href="https://github.com/wuuwuu26/ember-protocol" target="_blank" rel="noopener"><span>Repo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
       </article>
       <article class="repo" data-cat="vision">
         <div class="repo-top"><h4><a href="https://github.com/wuuwuu26/ai-nav" target="_blank" rel="noopener">ai-nav</a></h4><span class="lang"><span class="dot" style="background:#3178c6"></span>TypeScript</span></div>
-        <p data-l="en">DevAI Hub — a lightweight AI tools and developer navigation workbench in React 19, with in-site search, favorites and offline utilities.</p>
-        <p data-l="zh"></p>
-        <div class="repo-meta"><span>React · Vite</span><a class="go" href="https://ai-nav-wuuwuu26.vercel.app" target="_blank" rel="noopener"><span data-l="en">Live app</span><span data-l="zh">在线应用</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+        <p>DevAI Hub — a lightweight AI tools and developer navigation workbench in React 19, with in-site search, favorites and offline utilities.</p>
+        <div class="repo-meta"><span>React · Vite</span><a class="go" href="https://ai-nav-wuuwuu26.vercel.app" target="_blank" rel="noopener"><span>Live app</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
       </article>
       <article class="repo" data-cat="tools">
-        <div class="repo-top"><h4><a href="https://github.com/wuuwuu26/opencode-blender-bridge" target="_blank" rel="noopener">opencode-blender-bridge</a></h4><span class="lang"><span class="dot" style="background:#3178c6"></span>TypeScript</span></div>
-        <p data-l="en">OpenCode plugin that drives a live Blender session: viewport frames, Python kernel, headless workers, jobs, snapshots, render/export and parametric CAD.</p>
-        <p data-l="zh"></p>
-        <div class="repo-meta"><span>Blender · OpenCode</span><a class="go" href="https://github.com/wuuwuu26/opencode-blender-bridge" target="_blank" rel="noopener"><span data-l="en">Repo</span><span data-l="zh">仓库</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+        <div class="repo-top"><h4><a href="https://github.com/wuuwuu26/opencode-blender-bridge" target="_blank" rel="noopener">opencode-blender-bridge</a></h4><span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span></div>
+        <p>OpenCode plugin that drives a live Blender session: viewport frames, Python kernel, headless workers, jobs, snapshots, render/export and parametric CAD.</p>
+        <div class="repo-meta"><span>Blender · OpenCode</span><a class="go" href="https://github.com/wuuwuu26/opencode-blender-bridge" target="_blank" rel="noopener"><span>Repo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
       </article>
       <article class="repo" data-cat="tools">
         <div class="repo-top"><h4><a href="https://github.com/wuuwuu26/HyperFidel" target="_blank" rel="noopener">HyperFidel</a></h4><span class="lang"><span class="dot" style="background:#178600"></span>C#</span></div>
-        <p data-l="en">A local-first Hi-Fi music player and library for Windows, Linux and macOS: bit-perfect WASAPI/ASIO/ALSA output, native DSD, gapless playback and an MCP server.</p>
-        <p data-l="zh"></p>
-        <div class="repo-meta"><span>Apache-2.0 · Audio</span><a class="go" href="https://github.com/wuuwuu26/HyperFidel" target="_blank" rel="noopener"><span data-l="en">Repo</span><span data-l="zh">仓库</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+        <p>A local-first Hi-Fi music player and library for Windows, Linux and macOS: bit-perfect WASAPI/ASIO/ALSA output, native DSD, gapless playback and an MCP server.</p>
+        <div class="repo-meta"><span>Apache-2.0 · Audio</span><a class="go" href="https://github.com/wuuwuu26/HyperFidel" target="_blank" rel="noopener"><span>Repo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
       </article>
       <article class="repo" data-cat="tools">
         <div class="repo-top"><h4><a href="https://github.com/wuuwuu26/flclash-ios" target="_blank" rel="noopener">flclash-ios</a></h4><span class="lang"><span class="dot" style="background:#dea584"></span>Rust</span></div>
-        <p data-l="en">An iOS port of FlClash (derived from concord-net/FlClash, GPL-3.0): full Flutter UI with a Rust Concord core and NetworkExtension packet tunnel.</p>
-        <p data-l="zh"></p>
-        <div class="repo-meta"><span>iOS · GPL-3.0</span><a class="go" href="https://github.com/wuuwuu26/flclash-ios" target="_blank" rel="noopener"><span data-l="en">Repo</span><span data-l="zh">仓库</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+        <p>An iOS port of FlClash (derived from concord-net/FlClash, GPL-3.0): full Flutter UI with a Rust Concord core and NetworkExtension packet tunnel.</p>
+        <div class="repo-meta"><span>iOS · GPL-3.0</span><a class="go" href="https://github.com/wuuwuu26/flclash-ios" target="_blank" rel="noopener"><span>Repo</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
       </article>
       <!-- REPOS:END -->
-      <template id="zhRepos">
-      <!-- REPOS:ZH:START -->
-      <article class="repo" data-cat="robotics">
-        <div class="repo-top"><h4><a href="https://github.com/wuuwuu26/turtlebot4-nav-rrt-star-apf" target="_blank" rel="noopener">turtlebot4-nav-rrt-star-apf</a></h4><span class="lang"><span class="dot" style="background:#e34c26"></span>HTML</span></div>
-        <p data-l="en"></p>
-        <p data-l="zh">TurtleBot4（ROS 2 Humble）导航栈：RRT* 全局规划、Stanley 路径跟踪与 APF 动态避障，附实验报告与 rosbag 数据。</p>
-        <div class="repo-meta"><span>ROS 2 · TurtleBot4</span><a class="go" href="https://github.com/wuuwuu26/turtlebot4-nav-rrt-star-apf" target="_blank" rel="noopener"><span data-l="en">Repo</span><span data-l="zh">仓库</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
-      </article>
-      <article class="repo" data-cat="robotics">
-        <div class="repo-top"><h4><a href="https://github.com/wuuwuu26/robotics-practice-labs" target="_blank" rel="noopener">robotics-practice-labs</a></h4><span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span></div>
-        <p data-l="en"></p>
-        <p data-l="zh">浙大机器人强化训练：SolidWorks/URDF 建模、CoppeliaSim 运动学与轨迹规划，以及真实桌面机械臂抓取放置。</p>
-        <div class="repo-meta"><span>URDF · Kinematics</span><a class="go" href="https://github.com/wuuwuu26/robotics-practice-labs" target="_blank" rel="noopener"><span data-l="en">Repo</span><span data-l="zh">仓库</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
-      </article>
-      <article class="repo" data-cat="robotics">
-        <div class="repo-top"><h4><a href="https://github.com/wuuwuu26/gamepad-input-recorder" target="_blank" rel="noopener">gamepad-input-recorder</a></h4><span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span></div>
-        <p data-l="en"></p>
-        <p data-l="zh">面向研究的只读高频 Xbox 手柄输入记录器：最高 1000 Hz、微秒级时间戳，并带实时 SSE 仪表盘。</p>
-        <div class="repo-meta"><span>Windows · XInput</span><a class="go" href="https://github.com/wuuwuu26/gamepad-input-recorder" target="_blank" rel="noopener"><span data-l="en">Repo</span><span data-l="zh">仓库</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
-      </article>
-      <article class="repo" data-cat="vision">
-        <div class="repo-top"><h4><a href="https://github.com/wuuwuu26/comfyui-image-studio" target="_blank" rel="noopener">comfyui-image-studio</a></h4><span class="lang"><span class="dot" style="background:#e34c26"></span>HTML</span></div>
-        <p data-l="en"></p>
-        <p data-l="zh">本地 ComfyUI 图像生成的简洁中文 Web 界面（Krea 2、Z-Image、MOSS），针对 8 GB 消费级显卡调优，手机同网可用。</p>
-        <div class="repo-meta"><span>ComfyUI · 8 GB</span><a class="go" href="https://github.com/wuuwuu26/comfyui-image-studio" target="_blank" rel="noopener"><span data-l="en">Repo</span><span data-l="zh">仓库</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
-      </article>
-      <article class="repo" data-cat="vision">
-        <div class="repo-top"><h4><a href="https://github.com/wuuwuu26/ember-protocol" target="_blank" rel="noopener">ember-protocol</a></h4><span class="lang"><span class="dot" style="background:#3572A5"></span>Python</span></div>
-        <p data-l="en"></p>
-        <p data-l="zh">UE 5.8 机甲竞技场，展示 AI 生成资产流水线：图像模型 → Blender → Hunyuan3D 模型与 PBR 贴图 → Unreal Engine。</p>
-        <div class="repo-meta"><span>UE 5.8 · Hunyuan3D</span><a class="go" href="https://github.com/wuuwuu26/ember-protocol" target="_blank" rel="noopener"><span data-l="en">Repo</span><span data-l="zh">仓库</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
-      </article>
-      <article class="repo" data-cat="vision">
-        <div class="repo-top"><h4><a href="https://github.com/wuuwuu26/ai-nav" target="_blank" rel="noopener">ai-nav</a></h4><span class="lang"><span class="dot" style="background:#3178c6"></span>TypeScript</span></div>
-        <p data-l="en"></p>
-        <p data-l="zh">DevAI Hub：基于 React 19 的轻量 AI 工具与开发者导航工作台，支持站内搜索、本地收藏与离线小工具。</p>
-        <div class="repo-meta"><span>React · Vite</span><a class="go" href="https://ai-nav-wuuwuu26.vercel.app" target="_blank" rel="noopener"><span data-l="en">Live app</span><span data-l="zh">在线应用</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
-      </article>
-      <article class="repo" data-cat="tools">
-        <div class="repo-top"><h4><a href="https://github.com/wuuwuu26/opencode-blender-bridge" target="_blank" rel="noopener">opencode-blender-bridge</a></h4><span class="lang"><span class="dot" style="background:#3178c6"></span>TypeScript</span></div>
-        <p data-l="en"></p>
-        <p data-l="zh">驱动实时 Blender 会话的 OpenCode 插件：视口帧、Python 内核、无头任务、快照、渲染/导出与参数化 CAD。</p>
-        <div class="repo-meta"><span>Blender · OpenCode</span><a class="go" href="https://github.com/wuuwuu26/opencode-blender-bridge" target="_blank" rel="noopener"><span data-l="en">Repo</span><span data-l="zh">仓库</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
-      </article>
-      <article class="repo" data-cat="tools">
-        <div class="repo-top"><h4><a href="https://github.com/wuuwuu26/HyperFidel" target="_blank" rel="noopener">HyperFidel</a></h4><span class="lang"><span class="dot" style="background:#178600"></span>C#</span></div>
-        <p data-l="en"></p>
-        <p data-l="zh">面向 Windows / Linux / macOS 的本地 Hi-Fi 音乐播放器与曲库：WASAPI/ASIO/ALSA 比特完美输出、原生 DSD、无缝播放与 MCP 服务。</p>
-        <div class="repo-meta"><span>Apache-2.0 · Audio</span><a class="go" href="https://github.com/wuuwuu26/HyperFidel" target="_blank" rel="noopener"><span data-l="en">Repo</span><span data-l="zh">仓库</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
-      </article>
-      <article class="repo" data-cat="tools">
-        <div class="repo-top"><h4><a href="https://github.com/wuuwuu26/flclash-ios" target="_blank" rel="noopener">flclash-ios</a></h4><span class="lang"><span class="dot" style="background:#dea584"></span>Rust</span></div>
-        <p data-l="en"></p>
-        <p data-l="zh">FlClash 的 iOS 移植版（衍生自 concord-net/FlClash，GPL-3.0）：完整 Flutter 界面、Rust Concord 内核与 NetworkExtension 隧道。</p>
-        <div class="repo-meta"><span>iOS · GPL-3.0</span><a class="go" href="https://github.com/wuuwuu26/flclash-ios" target="_blank" rel="noopener"><span data-l="en">Repo</span><span data-l="zh">仓库</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
-      </article>
-      <!-- REPOS:ZH:END -->
-      </template>
     </div>
   </div>
 </section>
@@ -631,16 +557,16 @@ footer{padding:28px 0 44px;color:var(--faint);font-size:13.5px}
   <div class="wrap">
     <div class="sec-head reveal">
       <div>
-        <p class="sec-kicker" data-l="en">04 — Toolbox</p><p class="sec-kicker" data-l="zh">04 — 技术栈</p>
-        <h2 class="sec-title" data-l="en">Tools I reach for</h2><h2 class="sec-title" data-l="zh">我常用的工具</h2>
+        <p class="sec-kicker">04 — Toolbox</p>
+        <h2 class="sec-title">Tools I reach for</h2>
       </div>
     </div>
     <div class="tools reveal">
-      <div class="tool-group"><h4 data-l="en">Languages</h4><h4 data-l="zh">编程语言</h4><div class="chips"><span class="tg">C++</span><span class="tg">Python</span><span class="tg">TypeScript</span><span class="tg">JavaScript</span><span class="tg">Rust</span><span class="tg">C#</span></div></div>
-      <div class="tool-group"><h4 data-l="en">Robotics</h4><h4 data-l="zh">机器人</h4><div class="chips"><span class="tg">ROS Noetic</span><span class="tg">ROS 2 Humble</span><span class="tg">MoveIt</span><span class="tg">Gazebo</span><span class="tg">CoppeliaSim</span><span class="tg">SolidWorks</span></div></div>
-      <div class="tool-group"><h4 data-l="en">Learning &amp; Vision</h4><h4 data-l="zh">学习与视觉</h4><div class="chips"><span class="tg">PyTorch</span><span class="tg">OpenCV</span><span class="tg">MediaPipe</span><span class="tg">MVSNet</span><span class="tg">Depth Anything V2</span><span class="tg">VLA</span></div></div>
-      <div class="tool-group"><h4 data-l="en">Web &amp; Runtime</h4><h4 data-l="zh">Web 与运行时</h4><div class="chips"><span class="tg">React</span><span class="tg">Vite</span><span class="tg">Tailwind CSS</span><span class="tg">Docker</span><span class="tg">TensorRT</span><span class="tg">Cesium</span><span class="tg">Unreal 5.8</span></div></div>
-      <div class="tool-group"><h4 data-l="en">Creative</h4><h4 data-l="zh">创作</h4><div class="chips"><span class="tg">ComfyUI</span><span class="tg">Blender</span><span class="tg">Hunyuan3D</span><span class="tg">Raspberry Pi</span></div></div>
+      <div class="tool-group"><h4>Languages</h4><div class="chips"><span class="tg">C++</span><span class="tg">Python</span><span class="tg">TypeScript</span><span class="tg">JavaScript</span><span class="tg">Rust</span><span class="tg">C#</span></div></div>
+      <div class="tool-group"><h4>Robotics</h4><div class="chips"><span class="tg">ROS Noetic</span><span class="tg">ROS 2 Humble</span><span class="tg">MoveIt</span><span class="tg">Gazebo</span><span class="tg">CoppeliaSim</span><span class="tg">SolidWorks</span></div></div>
+      <div class="tool-group"><h4>Learning &amp; Vision</h4><div class="chips"><span class="tg">PyTorch</span><span class="tg">OpenCV</span><span class="tg">MediaPipe</span><span class="tg">MVSNet</span><span class="tg">Depth Anything V2</span><span class="tg">VLA</span></div></div>
+      <div class="tool-group"><h4>Web &amp; Runtime</h4><div class="chips"><span class="tg">React</span><span class="tg">Vite</span><span class="tg">Tailwind CSS</span><span class="tg">Docker</span><span class="tg">TensorRT</span><span class="tg">Cesium</span><span class="tg">Unreal 5.8</span></div></div>
+      <div class="tool-group"><h4>Creative</h4><div class="chips"><span class="tg">ComfyUI</span><span class="tg">Blender</span><span class="tg">Hunyuan3D</span><span class="tg">Raspberry Pi</span></div></div>
     </div>
   </div>
 </section>
@@ -651,10 +577,10 @@ footer{padding:28px 0 44px;color:var(--faint);font-size:13.5px}
     <div class="contact-card reveal">
       <div class="contact-grid">
         <div>
-          <p class="sec-kicker" data-l="en">05 — Contact</p><p class="sec-kicker" data-l="zh">05 — 联系</p>
-          <h2 data-l="en">Let's build something that moves.</h2><h2 data-l="zh">一起做点会“动”的东西。</h2>
-          <p data-l="en">Open to collaboration on robotics, embodied AI, and developer tooling. The fastest way to reach me is email — or open an issue on any repository.</p>
-          <p data-l="zh">欢迎在机器人、具身智能与开发者工具方向交流合作。最快的方式是发邮件，或者直接到任意仓库开 issue。</p>
+          <p class="sec-kicker">05 — Contact</p>
+          <h2>Let's build something that moves.</h2>
+          <p>Open to collaboration on robotics, embodied AI, and developer tooling. The fastest way to reach me is email — or open an issue on any repository.</p>
+          
         </div>
         <div class="contact-links">
           <a class="pill" href="mailto:luodwyane@gmail.com"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>luodwyane@gmail.com</span><span>Email</span></a>
@@ -669,26 +595,13 @@ footer{padding:28px 0 44px;color:var(--faint);font-size:13.5px}
 
 <footer>
   <div class="wrap foot-in">
-    <span>© <span id="year">2026</span> Dwyane Luo · <span data-l="en">Built with static HTML, hosted on GitHub Pages.</span><span data-l="zh">纯静态 HTML，托管于 GitHub Pages。</span></span>
-    <span class="foot-mono">wuuwuu26.github.io · <a href="https://github.com/wuuwuu26/wuuwuu26.github.io" target="_blank" rel="noopener">source &amp; repos</a></span>
+    <span>© <span id="year">2026</span> Dwyane Luo · <span>Built with static HTML, hosted on GitHub Pages.</span></span>
+    <span class="foot-mono">wuuwuu26.github.io/dwyaneluo.github.io · <a href="https://github.com/wuuwuu26/dwyaneluo.github.io" target="_blank" rel="noopener">source &amp; repos</a></span>
   </div>
 </footer>
 
 <script>
 (function(){
-  var root=document.documentElement;
-  var KEY='dl-lang';
-  function setLang(l){
-    root.setAttribute('data-lang',l);
-    root.setAttribute('lang',l==='zh'?'zh-CN':'en');
-    document.querySelectorAll('[data-setlang]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-setlang')===l));});
-    try{localStorage.setItem(KEY,l);}catch(e){}
-    if(window.__dlSwapGrid){window.__dlSwapGrid(l);}
-  }
-  var saved=null; try{saved=localStorage.getItem(KEY);}catch(e){}
-  var initial=(saved==='zh'||saved==='en')?saved:((navigator.language||'').toLowerCase().indexOf('zh')===0?'zh':'en');
-  document.querySelectorAll('[data-setlang]').forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-setlang'));});});
-
   // nav scrolled state
   var nav=document.getElementById('nav');
   var onScroll=function(){nav.classList.toggle('scrolled',window.scrollY>8);};
@@ -710,7 +623,7 @@ footer{padding:28px 0 44px;color:var(--faint);font-size:13.5px}
 
   // repo filter
   var grid=document.getElementById('repoGrid');
-  var zhTpl=document.getElementById('zhRepos');
+  var filterBtns=document.querySelectorAll('[data-filter]');
   function activeRepos(){return grid.querySelectorAll('.repo');}
   function applyFilter(f){
     filterBtns.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-filter')===f));});
@@ -723,30 +636,11 @@ footer{padding:28px 0 44px;color:var(--faint);font-size:13.5px}
       var k=el.getAttribute('data-count'); el.textContent=String(counts[k]||0).padStart(2,'0');
     });
   }
-  function swapGrid(lang){
-    // Replace the visible cards with the language-specific copy, then re-apply the filter.
-    var current=filterBtns.length?document.querySelector('[data-filter][aria-pressed="true"]'):null;
-    var f=current?current.getAttribute('data-filter'):'all';
-    grid.innerHTML='';
-    if(lang==='zh'&&zhTpl){
-      grid.appendChild(zhTpl.content.cloneNode(true));
-    }else{
-      grid.appendChild(enTpl.content.cloneNode(true));
-    }
-    refreshCounts();
-    if(current){applyFilter(f);}
-  }
-  var enTpl=document.createElement('template');
-  enTpl.innerHTML=grid.innerHTML;
-  var filterBtns=document.querySelectorAll('[data-filter]');
   refreshCounts();
   filterBtns.forEach(function(btn){
     btn.addEventListener('click',function(){applyFilter(btn.getAttribute('data-filter'));});
   });
-  window.__dlSwapGrid=swapGrid;
-
   document.getElementById('year').textContent=new Date().getFullYear();
-  setLang(initial);
 })();
 </script>
 </body>
