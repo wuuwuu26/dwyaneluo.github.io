@@ -1,9 +1,9 @@
 # Dwyane Luo — personal website
 
-Source for the bilingual (English / 中文) academic homepage of Dwyane Luo — robotics, computer vision and embodied AI.
+Source for the academic homepage of Dwyane Luo — robotics, computer vision and embodied AI (English only).
 
-> The site is published at <https://wuuwuu26.github.io/>.
-> It is hosted from the user site repository `wuuwuu26/wuuwuu26.github.io`.
+> The site is published at <https://wuuwuu26.github.io/dwyaneluo.github.io/>.
+> It is hosted from a project repository; a `<user>.github.io` address needs a repo with that exact name under that account.
 
 ## Structure
 
@@ -17,14 +17,14 @@ scripts/sync_repos.py      regenerates the repository cards from the GitHub API
 
 ## Editing content
 
-- **Text, layout, colours** — edit `index.html`. Every translatable element carries `data-l="en"` / `data-l="zh"`; the `EN / 中文` switch toggles `data-lang` on `<html>` and remembers the choice in `localStorage`.
+- **Text, layout, colours** — edit `index.html` directly; it is plain English HTML with no language switching.
 - **Featured project cards** — six hand-written cards live between `<!-- 1 MindCloud -->` and the closing of `.cards` in `index.html`.
-- **Repository grid (9 repos)** — generated. Between `REPOS:START` / `REPOS:END` (English) and `REPOS:ZH:START` / `REPOS:ZH:END` (Chinese, inside `<template id="zhRepos">`). Don't edit by hand; run the script instead.
+- **Repository grid (9 repos)** — generated between `REPOS:START` / `REPOS:END`. Don't edit by hand; run the script instead.
 
 ## Refreshing repositories from GitHub
 
 ```bash
-python scripts/sync_repos.py          # rewrites the two generated blocks in index.html
+python scripts/sync_repos.py          # rewrites the generated repository block in index.html
 python scripts/sync_repos.py --check  # exit 1 if index.html is out of date
 ```
 
@@ -39,4 +39,4 @@ python preview.py            # serves http://127.0.0.1:8000/
 
 ## Custom domain
 
-To use a custom domain instead of `wuuwuu26.github.io`, add a `CNAME` file containing the domain at the repo root and point a DNS `CNAME` record to `wuuwuu26.github.io` (or A records to GitHub Pages' IPs).
+To use a custom domain instead of `dwyaneluo.github.io`, add a `CNAME` file containing the domain at the repo root and point a DNS `CNAME` record to `dwyaneluo.github.io` (or A records to GitHub Pages' IPs).
