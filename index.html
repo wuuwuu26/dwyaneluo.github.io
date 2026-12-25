@@ -148,7 +148,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--faint);font
     <section id="about">
       <h2>About</h2>
       <p>I'm Dwyane Luo, an undergraduate researcher in robotics at <strong>Zhejiang University</strong>. I work on embodied systems that perceive, plan, and act — in simulation, on real hardware, and in the browser.</p>
-      <p>Recent work spans autonomous UAV navigation with YOPO, LoRA fine-tuning of vision-language-action models on RoboTwin, and efficient LLM inference on consumer GPUs. I like taking an idea all the way to a reproducible pipeline with clear documentation and open code.</p>
+      <p>Recent work spans autonomous UAV navigation with YOPO, LoRA fine-tuning of vision-language-action models on RoboTwin, and KV-cache compression and local deployment of LLMs on consumer GPUs. I like taking an idea all the way to a reproducible pipeline with clear documentation and open code.</p>
       <p class="interests"><strong>Interests:</strong> robot manipulation, autonomous flight, robot learning (VLA), computer vision, and LLM inference.</p>
     </section>
 
@@ -196,6 +196,18 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--faint);font
         </article>
 
         <article class="feat">
+          <img src="assets/thumb-kvcache.svg" width="640" height="360" loading="lazy" alt="KV-cache quantization results on an 8 GB GPU">
+          <div>
+            <h3><a href="https://github.com/wuuwuu26/inference-research" target="_blank" rel="noopener">KV-Cache Quantization on an 8 GB GPU</a></h3>
+            <p>Reproducible KV-cache quantization and eviction experiments on Qwen2.5-7B-AWQ. INT8 per-token-head KV is near-lossless (WikiText-2 PPL 7.91 vs 7.82 fp16) and fits <strong>1.94×</strong> more tokens per GiB; also documents an FP8 scale-calibration paradox and StreamingLLM eviction.</p>
+            <div class="meta-line">vLLM · FP8 / INT8 KV · StreamingLLM</div>
+            <div class="feat-links">
+              <a href="https://github.com/wuuwuu26/inference-research" target="_blank" rel="noopener">Code &amp; benchmarks</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="feat">
           <img src="assets/project-terrain-motion-v2.webp" width="400" height="250" loading="lazy" alt="ROS MoveIt Terrain Builder">
           <div>
             <h3><a href="https://github.com/wuuwuu26/ros-moveit-terrain-builder" target="_blank" rel="noopener">ROS + MoveIt Terrain Builder</a></h3>
@@ -233,7 +245,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--faint);font
           <button type="button" data-filter="tools" aria-pressed="false">Tools</button>
         </div>
       </div>
-      <p class="repo-count" id="repoCount">17 repositories</p>
+      <p class="repo-count" id="repoCount">18 repositories</p>
       <table class="repo-table">
         <tbody id="repoRows">
           <!-- REPOS:START -->
@@ -247,6 +259,7 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--faint);font
           <tr data-cat="robotics"><td><a class="repo-name" href="https://github.com/wuuwuu26/turtlebot4-nav-rrt-star-apf" target="_blank" rel="noopener">turtlebot4-nav-rrt-star-apf</a><span class="repo-desc">TurtleBot4 (ROS 2 Humble) navigation: RRT* global planning, Stanley path following and APF obstacle avoidance.</span></td><td><span class="repo-lang">HTML</span><br><a href="https://github.com/wuuwuu26/turtlebot4-nav-rrt-star-apf" target="_blank" rel="noopener" style="font-size:12.5px">Repo ↗</a></td></tr>
           <tr data-cat="vision"><td><a class="repo-name" href="https://github.com/wuuwuu26/comfyui-image-studio" target="_blank" rel="noopener">comfyui-image-studio</a><span class="repo-desc">Minimal Chinese web UI for local ComfyUI image generation, tuned for 8 GB GPUs.</span></td><td><span class="repo-lang">HTML</span><br><a href="https://github.com/wuuwuu26/comfyui-image-studio" target="_blank" rel="noopener" style="font-size:12.5px">Repo ↗</a></td></tr>
           <tr data-cat="vision"><td><a class="repo-name" href="https://github.com/wuuwuu26/ember-protocol" target="_blank" rel="noopener">ember-protocol</a><span class="repo-desc">UE 5.8 mech arena driven by an AI asset pipeline: ComfyUI, Blender and Hunyuan3D meshes with PBR textures.</span></td><td><span class="repo-lang">Python</span><br><a href="https://github.com/wuuwuu26/ember-protocol" target="_blank" rel="noopener" style="font-size:12.5px">Repo ↗</a></td></tr>
+          <tr data-cat="vision"><td><a class="repo-name" href="https://github.com/wuuwuu26/inference-research" target="_blank" rel="noopener">inference-research</a><span class="repo-desc">KV-cache quantization and eviction on Qwen2.5-7B with vLLM: INT8 per-token-head PPL 7.91 vs 7.82 fp16, 1.94× KV capacity, and FP8 scale-calibration analysis.</span></td><td><span class="repo-lang">Python</span><br><a href="https://github.com/wuuwuu26/inference-research" target="_blank" rel="noopener" style="font-size:12.5px">Repo ↗</a></td></tr>
           <tr data-cat="vision"><td><a class="repo-name" href="https://github.com/wuuwuu26/machine-vision-labs" target="_blank" rel="noopener">machine-vision-labs</a><span class="repo-desc">Machine vision course labs: monocular depth, MVSNet 3D reconstruction, CNN image classification</span></td><td><span class="repo-lang">HTML</span><br><a href="https://github.com/wuuwuu26/machine-vision-labs" target="_blank" rel="noopener" style="font-size:12.5px">Repo ↗</a></td></tr>
           <tr data-cat="vision"><td><a class="repo-name" href="https://github.com/wuuwuu26/qwen4-local-deployment" target="_blank" rel="noopener">qwen4-local-deployment</a><span class="repo-desc">Running Qwen4-35B-A3B locally on an 8 GB laptop: experts resident in VRAM + RAM, 512K context, ~100 tok/s decode.</span></td><td><span class="repo-lang">Shell</span><br><a href="https://github.com/wuuwuu26/qwen4-local-deployment" target="_blank" rel="noopener" style="font-size:12.5px">Repo ↗</a></td></tr>
           <tr data-cat="tools"><td><a class="repo-name" href="https://ai-nav-wuuwuu26.vercel.app" target="_blank" rel="noopener">ai-nav</a><span class="repo-desc">DevAI Hub — a lightweight AI tools and developer navigation workbench in React 19.</span></td><td><span class="repo-lang">TypeScript</span><br><a href="https://github.com/wuuwuu26/ai-nav" target="_blank" rel="noopener" style="font-size:12.5px">Repo ↗</a></td></tr>
