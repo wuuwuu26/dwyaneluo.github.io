@@ -42,16 +42,44 @@ MANUAL_REPOS: dict[str, dict] = {
     },
 }
 
-CATEGORY_LABELS = {"robotics": "Robotics", "vision": "AI & Vision", "tools": "Tools"}
-
-# Rules deciding which filter group a repository belongs to (first match wins).
-CATEGORY_RULES: list[tuple[str, str]] = [
-    ("robotics", r"ros|moveit|robot|turtlebot|uav|drone|simulation|perching|tracker|yopo|lingbot|vla|gamepad|terrain|piano|gesture"),
-    ("vision", r"vision|vllm|inference|llm|kv-cache|quant|qwen|comfyui|hunyuan|depth|mvs|vla"),
-]
-CATEGORY_OVERRIDES: dict[str, str] = {
-    "HyperFidel": "tools",
+CATEGORY_LABELS = {
+    "robotics": "Robotics",
+    "vision": "Vision",
+    "ai": "AI",
+    "software": "Software",
+    "tools": "Tools",
 }
+
+# Explicit grouping per repository. Anything not listed here is classified by
+# CATEGORY_RULES below, falling back to "tools".
+CATEGORY_OVERRIDES: dict[str, str] = {
+    "lingbot-vla-lora_tuned_1500": "ai",
+    "MindCloud_World_Fly_with_YOPO": "robotics",
+    "integrated-simulation": "robotics",
+    "turtlebot4-nav-rrt-star-apf": "robotics",
+    "ros-moveit-terrain-builder": "robotics",
+    "robotics-practice-labs": "robotics",
+    "machine-vision-labs": "vision",
+    "piano_game": "vision",
+    "comfyui-image-studio": "ai",
+    "ember-protocol": "ai",
+    "inference-research": "ai",
+    "qwen4-local-deployment": "ai",
+    "ai-nav": "ai",
+    "gamepad-input-recorder": "tools",
+    "opencode-blender-bridge": "tools",
+    "HyperFidel": "software",
+    "cantonese-mac-app": "software",
+    "flclash-ios": "software",
+}
+
+# Fallback rules used only for repositories missing from CATEGORY_OVERRIDES.
+CATEGORY_RULES: list[tuple[str, str]] = [
+    ("robotics", r"ros|moveit|turtlebot|uav|drone|simulation|perching|terrain"),
+    ("ai", r"vllm|inference|llm|kv-cache|quant|qwen|comfyui|hunyuan|lora|language model"),
+    ("vision", r"vision|depth|mvs|image|opencv|mediapipe|gesture|piano"),
+    ("software", r"player|app|ios|macos|audio"),
+]
 
 # Optional nicer descriptions (English). Repositories missing here use their
 # GitHub description.
@@ -134,7 +162,7 @@ def build() -> tuple[str, dict[str, int]]:
                 repos.append(dict(manual))
     for r in repos:
         r["_cat"] = category_of(r)
-    order = {"robotics": 0, "vision": 1, "tools": 2}
+    order = {key: i for i, key in enumerate(CATEGORY_LABELS)}
     repos.sort(key=lambda r: (order.get(r["_cat"], 3), r["name"].lower()))
     rows = [render_row(r) for r in repos]
     counts = {"all": len(repos)}
@@ -151,8 +179,22 @@ def update(check: bool) -> int:
         print("marker REPOS:START/REPOS:END not found in index.html", file=sys.stderr)
         return 1
     new = re.sub(pattern, lambda _: f"<!-- REPOS:START -->\n{rows}\n          <!-- REPOS:END -->", html, flags=re.S)
-    # keep the initial count text accurate before JS runs
-    new = re.sub(r'(<p class="repo-count" id="repoCount">)[^<]*', rf'\g<1>{counts["all"]} repositories', new)
+    # keep the filter buttons and initial count text accurate
+    buttons = ['<button type="button" data-filter="all" aria-pressed="true">All</button>']
+    for key, label in CATEGORY_LABELS.items():
+        buttons.append(f'<button type="button" data-filter="{key}" aria-pressed="false">{esc(label)}</button>')
+    inner = "\n          " + "\n          ".join(buttons) + "\n        "
+
+    buttons_html = "\n          ".join(buttons)
+    pat = r'(<div class="filters" role="group" aria-label="Filter by category">\s*)(<button[\s\S]*?)(\s*</div>)'
+    # guard: refuse to replace if the matched span accidentally contains a nested div
+    def _filters(m):
+        if '<div' in m.group(2):
+            raise SystemExit('filter block matcher crossed a <div>; aborting')
+        return m.group(1) + buttons_html + m.group(3)
+
+    new = re.sub(pat, _filters, new, count=1)
+    new = re.sub(r'(<p class="repo-count" id="repoCount">)[^<]*', lambda m: m.group(1) + f"{counts['all']} repositories", new)
     if check:
         if new != html:
             print("index.html is out of date — run scripts/sync_repos.py", file=sys.stderr)
@@ -160,7 +202,7 @@ def update(check: bool) -> int:
         print("index.html is up to date")
         return 0
     INDEX.write_text(new, encoding="utf-8", newline="\n")
-    print(f"updated {counts['all']} repositories in {INDEX.name} (robotics={counts['robotics']}, vision={counts['vision']}, tools={counts['tools']})")
+    print(f"updated {counts['all']} repositories in {INDEX.name} (" + ", ".join(f"{k}={counts[k]}" for k in CATEGORY_LABELS) + ")")
     return 0
 
 
