@@ -1,41 +1,38 @@
 # Dwyane Luo — personal website
 
-Source for https://wuuwuu26.github.io — the academic homepage of Dwyane Luo (robotics, computer vision and embodied AI). English only, single static page.
+Source for https://wuuwuu26.github.io — academic homepage of Dwyane Luo (Zhejiang University, robotics / computer vision / embodied AI). English only, single static page.
 
-> Published at <https://wuuwuu26.github.io/> from the repository `wuuwuu26/wuuwuu26.github.io`.
+> Published at <https://wuuwuu26.github.io/> from `wuuwuu26/wuuwuu26.github.io`.
+
+## Layout
+
+Left sidebar (sticky on desktop, stacked on mobile) with photo, name, navigation and links; right column with **About → Selected work → All repositories → Skills → Contact**.
 
 ## Structure
 
 ```
-index.html                 the whole site (single file, no build step)
-assets/                    hero banner + project screenshots (WebP)
-scripts/sync_repos.py      regenerates the repository cards from the GitHub API
-.github/workflows/pages.yml deploys the repo to GitHub Pages on every push to main
-.nojekyll                  tells Pages to serve files as-is
+index.html                   the whole site (single static HTML file, clean single stylesheet)
+assets/                      avatar + project thumbnails (WebP) and thumb-qwen4.svg
+scripts/sync_repos.py        regenerates the repository table rows from the GitHub API
+.github/workflows/pages.yml  deploys to GitHub Pages on push to main
+.nojekyll                    serves files as-is
+preview.py                   local preview server (http://127.0.0.1:8000)
 ```
 
-## Editing content
+## Editing
 
-- **Text, layout, colours** — edit `index.html` directly; it is plain English HTML with no language switching.
-- **Featured project cards** — six hand-written cards live between `<!-- 1 MindCloud -->` and the closing of `.cards` in `index.html`.
-- **Repository grid** — generated between `REPOS:START` / `REPOS:END` from the GitHub API. Don't edit by hand; run the script instead.
+- **About, selected work, skills** — edit `index.html` directly.
+- **Repository table** — rows between `<!-- REPOS:START -->` and `<!-- REPOS:END -->` are generated. Run:
+  ```bash
+  python scripts/sync_repos.py          # update index.html
+  python scripts/sync_repos.py --check  # check without writing
+  ```
+  Repositories are rendered as plain `<tr>` elements in the HTML, so the links work without JavaScript. The inline script only adds keyword search and the category filter on top.
 
-## Refreshing repositories from GitHub
+### Configuration in `scripts/sync_repos.py`
 
-```bash
-python scripts/sync_repos.py          # rewrites the generated repository block in index.html
-python scripts/sync_repos.py --check  # exit 1 if index.html is out of date
-```
-
-Requires the GitHub CLI (`gh auth login`) or `GITHUB_TOKEN`. The script reads the public repos of `wuuwuu26`. By default `CURATED = True`, so only the repos listed in `CURATED_LIST` are shown; set it to `False` (or add the name to the list) to include newer repositories, then re-run. Category rules, descriptions and extra links live at the top of the same script.
-
-## Local preview
-
-```bash
-python preview.py            # serves http://127.0.0.1:8000/
-# or: python -m http.server 8000
-```
-
-## Custom domain
-
-To use a custom domain instead of `dwyaneluo.github.io`, add a `CNAME` file containing the domain at the repo root and point a DNS `CNAME` record to `dwyaneluo.github.io` (or A records to GitHub Pages' IPs).
+- `DESCRIPTIONS` — nicer blurbs for specific repositories (falls back to the GitHub description).
+- `CATEGORY_RULES` / `CATEGORY_OVERRIDES` — put a repository in Robotics / AI & Vision / Tools.
+- `EXTRA_LINKS` — make a repository name open a live demo instead of its GitHub page.
+- `SHOW_PRIVATE_REPOS` — leave `False` so visitors never click links to private repositories (they would get a 404). If you set it to `True`, also list the private repo in `MANUAL_REPOS`.
+- `EXCLUDE` — repository names to skip (the site repo itself is excluded).
