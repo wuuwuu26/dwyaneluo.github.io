@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="KV-cache quantization results">
+  <rect width="640" height="360" fill="#0f1620"/>
+  <g stroke="#1b2533" stroke-width="1">
+    <line x1="0" y1="90" x2="640" y2="90"/><line x1="0" y1="180" x2="640" y2="180"/><line x1="0" y1="270" x2="640" y2="270"/>
+    <line x1="160" y1="0" x2="160" y2="360"/><line x1="320" y1="0" x2="320" y2="360"/><line x1="480" y1="0" x2="480" y2="360"/>
+  </g>
+  <rect x="24" y="24" width="592" height="312" rx="12" fill="none" stroke="#243145"/>
+  <text x="48" y="70" font-family="Consolas, monospace" font-size="16" letter-spacing="3" fill="#7d8da3">KV-CACHE · 8 GB GPU · QWEN2.5-7B</text>
+  <text x="44" y="176" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="88" fill="#e6edf5">1.94×</text>
+  <text x="330" y="176" font-family="Segoe UI, Arial, sans-serif" font-size="26" fill="#9aa8bc">capacity</text>
+  <text x="48" y="238" font-family="Segoe UI, Arial, sans-serif" font-size="26" fill="#c8d2df">INT8 PPL 7.91 vs 7.82 fp16</text>
+  <g font-family="Consolas, monospace" font-size="16" fill="#6ea8d8">
+    <text x="48" y="298">5,600 → 10,871 TOKENS</text>
+  </g>
+</svg>
