@@ -32,7 +32,7 @@ preview.py                   local preview server (http://127.0.0.1:8000)
 ### Configuration in `scripts/sync_repos.py`
 
 - `DESCRIPTIONS` — nicer blurbs for specific repositories (falls back to the GitHub description).
-- `CATEGORY_RULES` / `CATEGORY_OVERRIDES` — put a repository in Robotics / AI & Vision / Tools.
+- `CATEGORY_OVERRIDES` / `CATEGORY_RULES` — group repositories into Robotics / Vision / AI / Software / Tools. Categories and filter buttons are generated from `CATEGORY_LABELS` in `CATEGORY_LABELS` order.
 - `EXTRA_LINKS` — make a repository name open a live demo instead of its GitHub page.
 - `SHOW_PRIVATE_REPOS` — leave `False` so visitors never click links to private repositories (they would get a 404). If you set it to `True`, also list the private repo in `MANUAL_REPOS`.
 - `EXCLUDE` — repository names to skip (the site repo itself is excluded).
