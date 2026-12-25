@@ -66,7 +66,7 @@ DESCRIPTIONS: dict[str, str] = {
     "HyperFidel": "Local-first Hi-Fi music player for Windows, Linux and macOS: WASAPI/ASIO/ALSA bit-perfect output and native DSD.",
     "flclash-ios": "iOS port of FlClash with a Rust Concord core and NetworkExtension packet tunnel (GPL-3.0).",
     "qwen4-local-deployment": "Running Qwen4-35B-A3B locally on an 8 GB laptop: experts resident in VRAM + RAM, 512K context, ~100 tok/s decode.",
-    "inference-research": "KV-cache quantization and eviction experiments on a single 8 GB GPU with vLLM.",
+    "inference-research": "KV-cache quantization and eviction on Qwen2.5-7B with vLLM: INT8 per-token-head PPL 7.91 vs 7.82 fp16, 1.94× KV capacity, and FP8 scale-calibration analysis.",
 }
 
 # Optional live-demo / model link used as the main click target of the name.
